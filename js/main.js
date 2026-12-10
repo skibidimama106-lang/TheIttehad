@@ -277,7 +277,7 @@ function syncClock() {
     if (!t) return;
     clockSkew = t - Date.now();
     try { sessionStorage.setItem("db-skew", String(clockSkew)); } catch (e) { /* স্টোরেজ বন্ধ */ }
-    $$(".js-today").forEach(el => { el.innerHTML = todayLine(); });
+    $$(".js-today").forEach(el => { el.textContent = bnToday(); });
   }).catch(() => { /* অফলাইন — কম্পিউটারের ঘড়িই থাকে */ });
 }
 
@@ -292,13 +292,6 @@ function bnToday(d = dhakaToday()) {
   const months = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন",
     "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
   return `${days[d.getDay()]}, ${bnNum(d.getDate())} ${months[d.getMonth()]} ${bnNum(d.getFullYear())}`;
-}
-
-/* হেডারের তারিখ-লাইন: ইংরেজি মাসের তারিখ · বঙ্গাব্দ */
-function todayLine() {
-  const d = dhakaToday();
-  if (LANG === "en") return `<span>${bnToday(d)}</span>`;   /* ইংরেজি সাইটে বঙ্গাব্দ নেই */
-  return `<span>${bnToday(d)}</span><span class="dateline__bn">${bnBongabdo(d)}</span>`;
 }
 
 /* বঙ্গাব্দ — বাংলাদেশের সংশোধিত বাংলা পঞ্জিকা (২০১৯): ১ বৈশাখ = ১৪ এপ্রিল;
@@ -410,12 +403,13 @@ function buildHeader(active) {
   const home = isHomePage(active);
   const navLinks = menuItems(active, false);
   const menuLinks = menuItems(active, true);
+  const logo = `<img class="site-logo" src="img/ittehad-logo.png" width="1600" height="715" alt="${esc(SITE.name)}">`;
 
   return `
   <div class="mini" id="mini">
     <div class="wrap mini__in">
       <button class="iconbtn js-menu" type="button" aria-label="${T("মেনু", "Menu")}">${ICON.menu}</button>
-      <a class="mini__name" href="${HOME}">${brandMark()}<span class="notranslate" translate="no">${SITE.name}</span></a>
+      <a class="mini__name" href="${HOME}">${logo}</a>
       <div class="mini__right">
         <button class="iconbtn js-search-toggle" type="button" aria-label="${T("খুঁজুন", "Search")}">${ICON.search}</button>
       </div>
@@ -425,13 +419,10 @@ function buildHeader(active) {
 
   <header class="press">
     <div class="wrap nameplate">
-      <a class="nameplate__brand" href="${HOME}" aria-label="${SITE.name}">
-        ${brandMark()}
-        <span>
-          <span class="nameplate__name notranslate" translate="no">${SITE.name}</span>
-          <span class="dateline dateline__today js-today">${todayLine()}</span>
-        </span>
-      </a>
+      <div class="nameplate__brand">
+        <a href="${HOME}">${logo}</a>
+        <span class="dateline js-today">${bnToday()}</span>
+      </div>
       <div class="nameplate__tools">
         ${langSwitch()}
         <button class="iconbtn js-search-toggle" type="button" aria-label="${T("খুঁজুন", "Search")}">${ICON.search}</button>

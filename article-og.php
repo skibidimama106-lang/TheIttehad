@@ -120,11 +120,11 @@ function ogesc($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.css?v=116">
+<link rel="stylesheet" href="css/style.css?v=117">
 </head>
 <body>
 
-<div id="siteHeader"><div class="skel-head"><div class="wrap"><span class="mark" aria-hidden="true">ই</span><b>ইত্তেহাদ</b></div></div></div>
+<div id="siteHeader"><div class="skel-head"><div class="wrap"><img class="site-logo" src="img/ittehad-logo.png" width="1600" height="715" alt="ইত্তেহাদ"></div></div></div>
 
 <main class="wrap">
   <article class="story" id="article">
@@ -166,7 +166,7 @@ function ogesc($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 <script src="js/data.js?v=101"></script>
 <script src="js/geo.js?v=101"></script>
 <script src="js/store.js?v=101"></script>
-<script src="js/main.js?v=102"></script>
+<script src="js/main.js?v=103"></script>
 <script src="js/article.js?v=101"></script>
 </body>
 </html>

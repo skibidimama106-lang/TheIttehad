@@ -112,29 +112,29 @@ body.no-scroll{overflow:hidden}
 
 /* ---------- 3. MASTHEAD ---------------------------------------------- */
 .skel-head{padding:18px 0 16px;border-top:4px solid var(--accent);border-bottom:3px double var(--rule)}
-.skel-head .wrap{display:flex;align-items:center;gap:14px}
-.skel-head .mark{width:46px;height:46px;font-size:1.5rem}
-.skel-head b{font-family:var(--head);font-size:2rem;font-weight:800}
+.skel-head .wrap{max-width:1800px}
+
+.site-logo{
+  display:block;max-width:100%;height:auto;aspect-ratio:8 / 3;
+  object-fit:cover;object-position:top;filter:invert(1);
+}
+.skel-head .site-logo,.nameplate .site-logo{width:clamp(9rem,39vw,15rem)}
 
 /* নামের প্রথম অক্ষর দিয়ে বানানো চিহ্ন (লোগোর জায়গায়) */
 .mark{
   display:inline-grid;place-items:center;flex:none;width:58px;height:58px;
   background:var(--accent);color:var(--on-accent);font-family:var(--head);font-weight:800;font-size:1.9rem;line-height:1;
 }
-.mini__name .mark{width:32px;height:32px;font-size:1.05rem}
 .footer__name .mark{width:44px;height:44px;font-size:1.4rem}
 
 .press{border-top:2px solid var(--rule);background:var(--topbar)}
 .dateline{font-size:.82rem;color:var(--muted)}
-.dateline__today{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
-.dateline__bn::before{content:"·";margin-right:8px}
 
 /* Masthead and category links remain separate rows on every screen. */
 .nameplate,.mainnav__in{max-width:1800px}
 .nameplate{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
-.nameplate__brand{display:flex;align-items:center;gap:12px;color:var(--ink);min-width:0}
-.nameplate .mark{width:52px;height:52px;font-size:1.65rem}
-.nameplate__name{display:block;font-family:var(--head);font-size:clamp(1.65rem,4vw,2.75rem);font-weight:800;line-height:1.1}
+.nameplate__brand{display:grid;justify-items:start;gap:4px;min-width:0}
+.nameplate__brand a{max-width:100%}
 .nameplate__tools{display:flex;align-items:center;gap:8px;flex:none}
 .nameplate__tools .iconbtn{width:44px;height:44px}
 .nameplate__tools .js-menu svg{width:28px;height:28px}
@@ -170,8 +170,8 @@ body.no-scroll{overflow:hidden}
 }
 .mini.is-on{transform:none}
 .mini__in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;height:58px}
-.mini__name{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-weight:800;font-size:1.25rem;min-width:0}
-.mini__name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini__name{justify-self:center;max-width:100%}
+.mini__name .site-logo{width:6rem}
 .mini__right{display:flex;gap:2px}
 .progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
 
@@ -1364,12 +1364,9 @@ html[data-accent] [data-cat="exclusive"],html[data-accent] [data-cat="investigat
   .wrap{padding:0 16px}
 
   .nameplate{padding-top:12px;padding-bottom:12px;gap:8px}
-  .nameplate__brand{gap:8px}
-  .nameplate .mark{width:36px;height:36px;font-size:1.15rem}
   .nameplate__tools{gap:0}
   .dateline{font-size:.74rem}
   .mini__in{height:54px}
-  .mini__name{font-size:1.05rem}
   .searchbar input{font-size:1.15rem}
 
   .flash{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
