@@ -1,7 +1,7 @@
 /* কম্পিউটারে SolaimanLipi ফন্ট — শুধু চওড়া পর্দায় নামে, ফোনে Tiro Bangla-ই থাকে */
 @import url("https://fonts.maateen.me/solaiman-lipi/font.css") screen and (min-width:761px);
 /* =====================================================================
-   নিউজপোর্টাল "বেদা" — ব্রডশিট (ছাপা পত্রিকা) ডিজাইন
+   নিউজপোর্টাল "ইত্তেহাদ" — ব্রডশিট (ছাপা পত্রিকা) ডিজাইন
    কার্ড/ছায়া/গোল কোণ নেই — কাগজের রং, কালির রেখা, কলাম বিভাজক।
    1. Tokens   2. Base   3. Masthead / Mini header / Menu   4. Flash
    5. Stories  6. Front page & sections   7. Category   8. Article
@@ -18,14 +18,14 @@
   --muted:#6b6b6b;
   --hair:#e5e7eb;           /* সরু রেখা */
   --rule:#151412;           /* মোটা রেখা */
-  /* ব্র্যান্ড রং — নীল (সাইটে কোথাও সবুজ নেই) */
-  --accent:#1d4ed8;
+  /* ব্র্যান্ড রং */
+  --accent:#166346;
   --on-accent:#ffffff;
-  --accent-soft:#dbeafe;
-  --gold:#0891b2;           /* এক্সক্লুসিভ চিহ্ন — সায়ান */
-  --teal:#1e40af;           /* দ্বিতীয় রং — গাঢ় নীল */
+  --accent-soft:#dff0e5;
+  --gold:#628046;           /* এক্সক্লুসিভ চিহ্ন — সায়ান */
+  --teal:#215640;           /* দ্বিতীয় রং — গাঢ় নীল */
   --teal-soft:#ffffff;      /* হালকা আভা নেই — সাদা */
-  --ok:#1e40af; --ok-soft:#dbeafe;
+  --ok:#215640; --ok-soft:#dff0e5;
   --warn:#0e7490; --warn-soft:#e0f7fa;   /* সতর্কতা (লোকাল মোড, খসড়া) — হালকা সায়ান */
   --wrap:1280px;
   --col-gap:28px;
@@ -46,13 +46,13 @@ html[data-theme="dark"]{
   --muted:#8b919a;
   --hair:#2c313a;
   --rule:#e8eaed;
-  --accent:#60a5fa;
-  --on-accent:#172554;
-  --accent-soft:#172554;
+  --accent:#75c99f;
+  --on-accent:#142e24;
+  --accent-soft:#142e24;
   --gold:#22d3ee;
   --teal:#22d3ee;
   --teal-soft:#0b2830;
-  --ok:#60a5fa; --ok-soft:#172554;
+  --ok:#75c99f; --ok-soft:#142e24;
   --warn:#67e8f9; --warn-soft:#0b2830;
   color-scheme:dark;
 }
@@ -177,7 +177,7 @@ body.no-scroll{overflow:hidden}
 .mainnav.mainnav .mainnav__drop a::after{display:none}
 /* হোভারে সাদা হয়ে না যায় — নেভের সাদা-লেখার নিয়মের চেয়ে জোরালো ([data-cat] সহ) */
 .mainnav.mainnav .mainnav__drop a:hover,.mainnav.mainnav .mainnav__drop a.is-active,
-.mainnav.mainnav .mainnav__drop a[data-cat]:hover,.mainnav.mainnav .mainnav__drop a[data-cat].is-active{background:#dbeafe;color:var(--navbg)}
+.mainnav.mainnav .mainnav__drop a[data-cat]:hover,.mainnav.mainnav .mainnav__drop a[data-cat].is-active{background:#dff0e5;color:var(--navbg)}
 /* পাশের ☰ মেনুতে দলের ভেতরের বিভাগ — একটু ভেতরে, ছোট */
 .menu__grid a.menu__sub{padding:8px 14px 8px 32px;font-size:.98rem;font-weight:600}
 
@@ -575,7 +575,7 @@ body.no-scroll{overflow:hidden}
 .story__tags a:hover{background:var(--accent);color:var(--on-accent)}
 
 /* শেয়ার আইকনে প্রতিটি মাধ্যমের নিজস্ব রং */
-.sh--fb{--sh:#1877f2}.sh--ms{--sh:#0084ff}.sh--wa{--sh:#1d4ed8}.sh--x{--sh:var(--ink)}
+.sh--fb{--sh:#1877f2}.sh--ms{--sh:#0084ff}.sh--wa{--sh:#166346}.sh--x{--sh:var(--ink)}
 .sh--tg{--sh:#229ed9}.sh--li{--sh:#0a66c2}.sh--mail{--sh:var(--ink-2)}
 /* ছবির ঠিক ওপরে ছোট গোল শেয়ার আইকনের সারি — ছবি থেকে ৬px ওপরে */
 .sharebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:780px;margin:22px auto 0}
@@ -830,7 +830,7 @@ input[type="text"],input[type="email"],input[type="password"],input[type="search
   --wash:#ffffff;                                                 /* পাতার পটভূমি — পুরো সাদা, কোনো রঙের আভা নেই */
   --wash-2:#f3f4f6;                                               /* ছোট বাক্স (সর্বশেষ শিরোনাম ইত্যাদি) — নিরপেক্ষ হালকা ধূসর */
   --wash-3:#f3f4f6;                                               /* ফুটার — নিরপেক্ষ হালকা ধূসর */
-  --navbg:#1e3a8a;                                                /* নেভবার — গাঢ় নীল */
+  --navbg:#173f35;                                                /* নেভবার — গাঢ় নীল */
   --navink:#fff;
   --topbar:#ffffff;                                               /* ওপরের বার (তারিখ, নাম, ছোট হেডার) — পুরো সাদা, কোনো আভা নেই */
 }
@@ -918,13 +918,13 @@ body.admin-app #adminMain{max-width:none;padding:0;margin:0}
 .app__sub{display:none;gap:2px;padding:2px 0 6px}
 .app__group.is-open .app__sub{display:grid}
 .app__sub button,.app__sub a{padding:9px 14px 9px 30px;font-size:.92rem;font-weight:500;gap:10px}
-.app__sub button::before,.app__sub a::before{content:"";flex:none;width:7px;height:7px;border:2px solid #60a5fa;border-radius:50%}
-.app__sub button.is-on::before{background:#60a5fa}
+.app__sub button::before,.app__sub a::before{content:"";flex:none;width:7px;height:7px;border:2px solid #75c99f;border-radius:50%}
+.app__sub button.is-on::before{background:#75c99f}
 .app__sub button.is-on{box-shadow:none;background:rgba(255,255,255,.08)}
 .app__sidefoot{margin-top:auto;display:grid;gap:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
 .app__mode{display:inline-flex;align-items:center;gap:8px;padding:0 14px;font-size:.8rem;font-weight:700}
 .app__mode i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.app__mode.is-server{color:#60a5fa}
+.app__mode.is-server{color:#75c99f}
 .app__mode.is-local{color:#fca5a5}
 
 .app__main{display:flex;flex-direction:column;min-width:0}
@@ -960,11 +960,11 @@ body.admin-app #adminMain{max-width:none;padding:0;margin:0}
 .dcard{position:relative;display:flex;flex-direction:column;min-height:200px;padding:18px 20px 0;border-radius:14px;overflow:hidden;color:#fff;
   box-shadow:0 10px 24px -12px rgba(15,23,42,.45);transition:transform .2s,box-shadow .2s}
 .dcard:hover{transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(15,23,42,.5)}
-.dcard--a{background:linear-gradient(135deg,#38bdf8,#2563eb)}
-.dcard--b{background:linear-gradient(135deg,#22d3ee,#0891b2)}
-.dcard--c{background:linear-gradient(135deg,#60a5fa,#1d4ed8)}
+.dcard--a{background:linear-gradient(135deg,#38bdf8,#26754f)}
+.dcard--b{background:linear-gradient(135deg,#22d3ee,#628046)}
+.dcard--c{background:linear-gradient(135deg,#75c99f,#166346)}
 .dcard--d{background:linear-gradient(135deg,#475569,#0f172a)}
-.dcard--e{background:linear-gradient(135deg,#38bdf8,#1e40af)}
+.dcard--e{background:linear-gradient(135deg,#38bdf8,#215640)}
 .dcard--f{background:linear-gradient(135deg,#22d3ee,#334155)}
 .dcard__label{font-size:.82rem;font-weight:800;letter-spacing:.08em;opacity:.9}
 .dcard__num{font-family:var(--head);font-size:2.6rem;font-weight:800;line-height:1.15;margin-top:4px}
@@ -1095,9 +1095,9 @@ body.admin-app #adminMain{max-width:none;padding:0;margin:0}
 .pbtn{height:50px;border:0;border-radius:4px;font-size:1.08rem;font-weight:600;transition:filter .15s,background-color .15s}
 .pbtn:hover{filter:brightness(.96)}
 .pbtn:disabled{opacity:.6;cursor:wait}
-.pbtn--create{background:#dbeafe;color:#1d4ed8}
+.pbtn--create{background:#dff0e5;color:#166346}
 .pbtn--draft{background:#dc4c46;color:#fff}
-html[data-theme="dark"] .pbtn--create{background:#1e3a8a;color:#bfdbfe}
+html[data-theme="dark"] .pbtn--create{background:#173f35;color:#bce8cc}
 .sharepv{border:1px solid var(--hair);background:var(--tint)}
 .sharepv img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
 
@@ -1169,10 +1169,10 @@ html[data-theme="dark"] .ed{border-color:var(--hair)}
 .pgroup .pgroup__status{min-width:120px;border-radius:0;border-left:0}
 .pgroup input:focus,.pgroup select:focus{outline:none;border-color:var(--accent)}
 .pgroup button{height:52px;padding:0 20px;border:0;border-radius:0 4px 4px 0;font-size:1rem}
-.pgroup--green button{background:#dbeafe;color:#1d4ed8}
-.pgroup--blue button{background:#dbeafe;color:#2563eb}
-html[data-theme="dark"] .pgroup--green button{background:#1e3a8a;color:#bfdbfe}
-html[data-theme="dark"] .pgroup--blue button{background:#1e3a8a;color:#bfdbfe}
+.pgroup--green button{background:#dff0e5;color:#166346}
+.pgroup--blue button{background:#dff0e5;color:#26754f}
+html[data-theme="dark"] .pgroup--green button{background:#173f35;color:#bce8cc}
+html[data-theme="dark"] .pgroup--blue button{background:#173f35;color:#bce8cc}
 .pgroup button:hover{filter:brightness(.95)}
 .pcreate{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:52px;padding:0 20px;border:0;border-radius:4px;background:#2f6fb0;color:#fff;font-size:1.05rem}
 .pcreate svg{width:18px;height:18px}
@@ -1203,10 +1203,10 @@ html[data-theme="dark"] .ptable__h a{color:#7cb7ef}
 .pact svg{width:17px;height:17px}
 .pact:hover{filter:brightness(.93);transform:translateY(-1px)}
 .pact:disabled{opacity:.5}
-.pact--view{background:#dbeafe;color:#1d4ed8}
-.pact--edit{background:#dbeafe;color:#2563eb}
+.pact--view{background:#dff0e5;color:#166346}
+.pact--edit{background:#dff0e5;color:#26754f}
 .pact--copy{background:#fef3c7;color:#f59e0b}
-.pact--pub{background:#cffafe;color:#0891b2}
+.pact--pub{background:#cffafe;color:#628046}
 .pact--del{background:#fee2e2;color:#ef4444}
 .pact--del:hover{background:var(--danger);color:var(--danger-ink);filter:none}
 .ptable__empty{padding:34px 12px!important;color:var(--muted)}
@@ -1282,39 +1282,39 @@ html[data-theme="dark"] .ptable__h a{color:#7cb7ef}
      --c-ink   গাঢ় রং — হালকা পটভূমির ওপর লেখা (সহজে পড়া যায়)
    রং বদলাতে শুধু এই তালিকা বদলান। লাল, বাদামি, কমলা, বেগুনি, গোলাপি নেই।   */
 [data-cat]{--c:var(--accent);--c-soft:var(--accent-soft);--c-ink:var(--accent)}                 /* নতুন বিভাগ যোগ করলে রং না দিলে থিমের রং */
-[data-cat="bangladesh"]{--c:#2563eb;--c-soft:#dbeafe;--c-ink:#1e40af}     /* বাংলাদেশ — সবুজ */
-[data-cat="politics"]{--c:#2563eb;--c-soft:#dbeafe;--c-ink:#1d4ed8}       /* রাজনীতি — নীল */
-[data-cat="economy"]{--c:#0891b2;--c-soft:#cffafe;--c-ink:#0e7490}        /* অর্থনীতি — টিল */
+[data-cat="bangladesh"]{--c:#26754f;--c-soft:#dff0e5;--c-ink:#215640}     /* বাংলাদেশ — সবুজ */
+[data-cat="politics"]{--c:#26754f;--c-soft:#dff0e5;--c-ink:#166346}       /* রাজনীতি — নীল */
+[data-cat="economy"]{--c:#628046;--c-soft:#cffafe;--c-ink:#0e7490}        /* অর্থনীতি — টিল */
 [data-cat="world"]{--c:#0284c7;--c-soft:#e0f2fe;--c-ink:#0369a1}          /* বিশ্ব — আকাশি */
 [data-cat="sports"]{--c:#0284c7;--c-soft:#e0f2fe;--c-ink:#075985}         /* খেলা — কচি সবুজ */
-[data-cat="entertainment"]{--c:#0891b2;--c-soft:#cffafe;--c-ink:#0e7490}  /* বিনোদন — সায়ান */
+[data-cat="entertainment"]{--c:#628046;--c-soft:#cffafe;--c-ink:#0e7490}  /* বিনোদন — সায়ান */
 [data-cat="crime"]{--c:#475569;--c-soft:#e2e8f0;--c-ink:#1e293b}          /* অপরাধ — স্লেট */
-[data-cat="opinion"]{--c:#1d4ed8;--c-soft:#dbeafe;--c-ink:#1e40af}        /* মতামত — পান্না */
-[data-cat="capital"]{--c:#1d4ed8;--c-soft:#dbeafe;--c-ink:#1e40af}        /* রাজধানী — গাঢ় নীল */
+[data-cat="opinion"]{--c:#166346;--c-soft:#dff0e5;--c-ink:#215640}        /* মতামত — পান্না */
+[data-cat="capital"]{--c:#166346;--c-soft:#dff0e5;--c-ink:#215640}        /* রাজধানী — গাঢ় নীল */
 [data-cat="lifestyle"]{--c:#0ea5e9;--c-soft:#e0f2fe;--c-ink:#0369a1}      /* লাইফস্টাইল — হালকা নীল */
-[data-cat="education"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}
+[data-cat="education"]{--c:#39875c;--c-soft:#dff0e5;--c-ink:#215640}
 [data-cat="health"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}
-[data-cat="technology"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1d4ed8}
-[data-cat="religion"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}
+[data-cat="technology"]{--c:#39875c;--c-soft:#dff0e5;--c-ink:#166346}
+[data-cat="religion"]{--c:#39875c;--c-soft:#dff0e5;--c-ink:#215640}
 [data-cat="probash"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}
 [data-cat="exclusive"]{--c:var(--accent);--c-soft:var(--accent);--c-ink:var(--on-accent)}       /* এক্সক্লুসিভ — থিমের রঙে ভরা ট্যাগ, সাদা লেখা (সোনালি নয়) */
 [data-cat="investigation"]{--c:#0f172a;--c-soft:#0f172a;--c-ink:#ffffff}   /* অনুসন্ধান — কালো ট্যাগ, সাদা লেখা */
-[data-cat="dhaka"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}           /* ঢাকা — সবুজ */
-[data-cat="chattogram"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1d4ed8}      /* চট্টগ্রাম — নীল */
+[data-cat="dhaka"]{--c:#39875c;--c-soft:#dff0e5;--c-ink:#215640}           /* ঢাকা — সবুজ */
+[data-cat="chattogram"]{--c:#39875c;--c-soft:#dff0e5;--c-ink:#166346}      /* চট্টগ্রাম — নীল */
 [data-cat="rajshahi"]{--c:#0ea5e9;--c-soft:#e0f2fe;--c-ink:#075985}        /* রাজশাহী — কচি সবুজ */
 [data-cat="khulna"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}          /* খুলনা — টিল */
 [data-cat="barishal"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}        /* বরিশাল — সায়ান */
-[data-cat="sylhet"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}          /* সিলেট — পান্না সবুজ */
+[data-cat="sylhet"]{--c:#39875c;--c-soft:#dff0e5;--c-ink:#215640}          /* সিলেট — পান্না সবুজ */
 [data-cat="rangpur"]{--c:#0ea5e9;--c-soft:#e0f2fe;--c-ink:#0369a1}         /* রংপুর — আকাশি */
 [data-cat="mymensingh"]{--c:#64748b;--c-soft:#e2e8f0;--c-ink:#1e293b}      /* ময়মনসিংহ — স্লেট */
 /* অন্ধকার থিম: রং একটু উজ্জ্বল; পটভূমি রঙের হালকা আভা, লেখা উজ্জ্বল রঙে */
 html[data-theme="dark"] [data-cat]{--c-soft:color-mix(in srgb,var(--c) 20%,var(--paper));--c-ink:var(--c)}
-html[data-theme="dark"] [data-cat="dhaka"]{--c:#60a5fa}
-html[data-theme="dark"] [data-cat="chattogram"]{--c:#60a5fa}
+html[data-theme="dark"] [data-cat="dhaka"]{--c:#75c99f}
+html[data-theme="dark"] [data-cat="chattogram"]{--c:#75c99f}
 html[data-theme="dark"] [data-cat="rajshahi"]{--c:#38bdf8}
 html[data-theme="dark"] [data-cat="khulna"]{--c:#22d3ee}
 html[data-theme="dark"] [data-cat="barishal"]{--c:#22d3ee}
-html[data-theme="dark"] [data-cat="sylhet"]{--c:#60a5fa}
+html[data-theme="dark"] [data-cat="sylhet"]{--c:#75c99f}
 html[data-theme="dark"] [data-cat="rangpur"]{--c:#38bdf8}
 html[data-theme="dark"] [data-cat="mymensingh"]{--c:#94a3b8}
 html[data-theme="dark"] [data-cat="investigation"]{--c:#f1f5f9;--c-soft:#f1f5f9;--c-ink:#0f172a}
@@ -1634,7 +1634,7 @@ input[type="search"]::placeholder{font-family:Arial,Helvetica,sans-serif}
   .hero .ov:not(.ov--lead) .ov__h .kick{color:#b0102b;background:none;padding:0;text-shadow:none}
   .hero .ov:not(.ov--lead) .ov__h .kick__sep{color:#9ca3af}
 }
-.story__head .story__sub{order:0;margin:14px 0 0;font-family:var(--head);font-style:normal;font-weight:700;font-size:clamp(1.3rem,2.2vw,1.5rem);line-height:1.4;color:#1e3a8a}   /* আগের চেয়ে ~৫px বড়, গাঢ় নীল */
+.story__head .story__sub{order:0;margin:14px 0 0;font-family:var(--head);font-style:normal;font-weight:700;font-size:clamp(1.3rem,2.2vw,1.5rem);line-height:1.4;color:#173f35}   /* আগের চেয়ে ~৫px বড়, গাঢ় নীল */
 .story__head .story__sub + .story__title{margin-top:4px}
 /* ---------- লেখার ভেতরের ছবির শিরোনাম (figure / figcaption) -------------------
    খবরের পাতায় শিরোনাম ছবির একদম নিচে, ছোট ধূসর লেখায়। */
