@@ -1,0 +1,70 @@
+# পরিষ্কার লিংক:
+#   খবর        /article/12          (ভেতরে article-og.php?n=12)
+#   বিভাগ       /dhaka, /sports ...  (ভেতরে category.html?cat=dhaka)
+#   সার্চ       /search?q=শব্দ        এলাকা  /area?division=...
+#   অ্যাডমিন    /admin71              প্রচ্ছদ  /   (index.html নয়)
+#   অন্য পাতা   /about, /gallery, /videos ...
+# পুরোনো লিংক (article.html?n=12, category.html?cat=dhaka, /topic/dhaka, index.html,
+# about.html ...) নতুন পরিষ্কার লিংকে চলে যায় — আগে শেয়ার হওয়া লিংকও কাজ করে।
+RewriteEngine On
+
+# ---- পুরোনো লিংক → পরিষ্কার লিংক (301) — শুধু ব্রাউজারে টাইপ/ক্লিক করা ঠিকানায়
+#      (THE_REQUEST), ভেতরের রিরাইটে নয়, তাই লুপ হয় না
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+article\.html\?n=([0-9]+)[\s&]
+RewriteRule ^article\.html$ /article/%1? [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+category\.html\?cat=([A-Za-z0-9_-]+)\s
+RewriteRule ^category\.html$ /%1? [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+category\.html\?q=
+RewriteRule ^category\.html$ /search [R=301,L,QSA]
+RewriteCond %{THE_REQUEST} \s/+category\.html\?division=
+RewriteRule ^category\.html$ /area [R=301,L,QSA]
+RewriteCond %{THE_REQUEST} \s/+(admin71|about|contact|privacy|terms|advertise|gallery|videos|bangla)\.html[\s?]
+RewriteRule ^ /%1 [R=301,L,QSA]
+RewriteRule ^topic/([A-Za-z0-9_-]+)/?$ /$1 [R=301,L,QSA]
+RewriteRule ^[A-Za-z0-9_-]+/article/([0-9]+)/?$ /article/$1 [R=301,L,QSA]
+RewriteRule ^admin/?$ /admin71 [R=302,L]
+
+# ---- পরিষ্কার লিংক → আসল ফাইল (ভেতরে ভেতরে, ঠিকানা বদলায় না)
+# খবর: ফেসবুক/হোয়াটসঅ্যাপ শেয়ারে সঠিক ছবি+শিরোনামের জন্য article-og.php দিয়ে সার্ভ হয়
+RewriteRule ^article/([0-9]+)/?$ article-og.php?n=$1 [L,QSA]
+RewriteRule ^article\.html$ article-og.php [L,QSA]
+# RSS ফিড: /rss বা /feed
+RewriteRule ^(rss|feed)/?$ rss.php [L]
+# সার্চ ও এলাকার খবর
+RewriteRule ^(search|area)/?$ category.html [L,QSA]
+# /about, /admin71, /gallery ... → about.html, admin71.html, gallery.html
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.html [L]
+# বাকি এক শব্দের ঠিকানা = বিভাগ: /dhaka → category.html?cat=dhaka
+# (আসল ফাইল বা ফোল্ডার — uploads, api, admin ... — হলে সেটিই খোলে)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9_-]+)/?$ category.html?cat=$1 [L,QSA]
+
+# ---------------------------------------------------------------------
+# গতি: কম্প্রেশন ও ক্যাশ। প্রতিটি অংশ <IfModule>-এর ভেতরে — হোস্টে মডিউলটি না
+# থাকলে লাইনগুলো চুপচাপ উপেক্ষিত হয়, সাইট ভাঙে না।
+# ---------------------------------------------------------------------
+
+# খবরের তালিকা (JSON) কম্প্রেস হয়ে যায় — আগে ~৫৪ KB সরাসরি যেত, পেজ তা না আসা
+# পর্যন্ত ফাঁকা থাকত।
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE application/json
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HTML পেজ ৫ মিনিট ব্রাউজারে থাকে: এর মধ্যে এক পেজ থেকে আরেক পেজে গেলে সঙ্গে সঙ্গে
+  # খোলে। (আগে কোনো নিয়ম না থাকায় ব্রাউজার নিজে ইচ্ছেমতো — কখনো দিনের পর দিন — পুরোনো
+  # পেজ দেখাত। এখন সর্বোচ্চ ৫ মিনিট।)
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+
+  # খবরের আপলোড করা ছবির নাম প্রতিটির জন্য আলাদা (শুধু সংখ্যা) — একই নামে ছবি আর বদলায়
+  # না, তাই এক বছর ব্রাউজারে রাখা নিরাপদ। ফলে ফিরতি পাঠকের ছবি আবার ডাউনলোড হয় না।
+  <FilesMatch "^[0-9]+(-[0-9]+)?\.jpe?g$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

@@ -1,0 +1,6 @@
+# আপলোড করা ছবির ফোল্ডার — এখানে কোনো স্ক্রিপ্ট চলতে দেওয়া হবে না।
+php_flag engine off
+AddType text/plain .php .php3 .php4 .php5 .phtml .pl .py .cgi .asp .sh
+<FilesMatch "\.(php|php3|php4|php5|phtml|pl|py|cgi|asp|sh)$">
+  Require all denied
+</FilesMatch>

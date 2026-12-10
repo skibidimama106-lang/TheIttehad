@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<base href="/">
+<title>ইত্তেহাদ</title>
+<meta name="description" content="ইত্তেহাদ: দেশের আট বিভাগ, এক্সক্লুসিভ ও অনুসন্ধানী প্রতিবেদনসহ সর্বশেষ খবর।" data-en-content="ইত্তেহাদ: news from all eight divisions of Bangladesh, with exclusive and investigative reports.">
+<meta property="og:title" content="ইত্তেহাদ">
+<meta property="og:description" content="দেশ ও বিশ্বের সর্বশেষ খবর।" data-en-content="News from Bangladesh and the world.">
+<meta property="og:type" content="website">
+<link rel="alternate" type="application/rss+xml" title="ইত্তেহাদ" href="rss.php">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231d4ed8%27/%3E%3Cpath d=%27M8 10h16M8 16h16M8 22h10%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<script>!function(){try{document.documentElement.setAttribute("data-theme","light")}catch(e){}if(location.protocol==="file:")return;var r=fetch("api/posts.php",{cache:"no-cache",headers:{Accept:"application/json"}});r.catch(function(){});window.__postsReq=r}()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap"></noscript>
+<link rel="stylesheet" href="css/style.css?v=115">
+</head>
+<body>
+
+<div id="siteHeader"><div class="skel-head"><div class="wrap"><span class="mark" aria-hidden="true">ই</span><b>ইত্তেহাদ</b></div></div></div>
+
+<main class="wrap">
+  <!-- সর্বশেষ শিরোনাম -->
+  <div class="flash" id="flashWrap" hidden>
+    <span class="flash__label"><i></i><span class="label" data-en="Latest">সর্বশেষ</span></span>
+    <div class="flash__view" id="flashView" aria-live="polite"></div>
+    <div class="flash__ctrl">
+      <button type="button" id="flashPrev" aria-label="আগের শিরোনাম" data-en-aria="Previous headline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="flash__count" id="flashCount"></span>
+      <button type="button" id="flashNext" aria-label="পরের শিরোনাম" data-en-aria="Next headline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+
+  <!-- প্রথম পাতা -->
+  <section class="front front--home" id="front" aria-label="প্রধান খবর" data-en-aria="Top stories">
+    <div class="front__grid">
+      <div><div class="sk sk-img"></div><div class="sk sk-line"></div></div><div><div class="sk sk-img"></div><div class="sk sk-line"></div></div>
+    </div>
+    <div><div class="sk sk-line" style="width:40%"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line"></div><div class="sk sk-line"></div></div>
+  </section>
+
+  <div id="topics"></div>
+
+  <!-- আমার এলাকার খবর -->
+  <section class="locale" id="localFinderSection" hidden>
+    <span class="label" data-en="News from my area">আমার এলাকার খবর</span>
+    <form class="locale__form" id="localFinderForm">
+      <select id="lfDivision" aria-label="বিভাগ" data-en-aria="Division"><option value="" hidden selected data-en="Division">বিভাগ</option></select>
+      <select id="lfDistrict" aria-label="জেলা" data-en-aria="District" disabled><option value="" hidden selected data-en="District">জেলা</option></select>
+      <select id="lfUpazila" aria-label="উপজেলা" data-en-aria="Upazila" disabled><option value="" hidden selected data-en="Upazila">উপজেলা</option></select>
+    </form>
+  </section>
+
+  <!-- বিভাগের পাতা -->
+  <div id="deskSection"></div>
+</main>
+
+<!-- ফটো গ্যালারি -->
+<section class="wrap section" id="photoSection" hidden>
+  <div class="desk"><h2 data-en="Photo gallery">ফটো গ্যালারি</h2><a class="desk__more" href="gallery" data-en="All photos">সব ছবি</a></div>
+  <div class="cols cols--media" id="photoGrid"></div>
+</section>
+
+<!-- ভিডিও -->
+<section class="vband" id="videoSection" hidden>
+  <div class="wrap">
+    <div class="desk"><h2 data-en="Video">ভিডিও</h2><a class="desk__more" href="videos" data-en="All videos">সব ভিডিও</a></div>
+    <div class="cols cols--media" id="videoGrid"></div>
+  </div>
+</section>
+
+<!-- মতামত -->
+<section class="wrap section" id="opinionSection" hidden>
+  <div class="desk"><h2 data-en="Opinion & analysis">মতামত ও বিশ্লেষণ</h2><a class="desk__more" href="opinion" data-en="All articles">সব লেখা</a></div>
+  <div class="cols" style="--n:3" id="opinionGrid"></div>
+</section>
+
+<div id="siteFooter"></div>
+
+<script src="js/data.js?v=101"></script>
+<script src="js/geo.js?v=101"></script>
+<script src="js/store.js?v=101"></script>
+<script src="js/main.js?v=101"></script>
+<script src="js/home.js?v=101"></script>
+</body>
+</html>

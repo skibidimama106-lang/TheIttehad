@@ -1,0 +1,16 @@
+# Private configuration and archives
+.env
+.env.*
+*.local.php
+*.hash
+*-setup.txt
+*.zip
+*.log
+
+# Flat-file database and uploaded media
+/data/*
+!/data/.htaccess
+!/data/README.txt
+/uploads/*
+!/uploads/.htaccess
+!/uploads/README.txt

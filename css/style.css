@@ -1,0 +1,1709 @@
+/* কম্পিউটারে SolaimanLipi ফন্ট — শুধু চওড়া পর্দায় নামে, ফোনে Tiro Bangla-ই থাকে */
+@import url("https://fonts.maateen.me/solaiman-lipi/font.css") screen and (min-width:761px);
+/* =====================================================================
+   নিউজপোর্টাল "বেদা" — ব্রডশিট (ছাপা পত্রিকা) ডিজাইন
+   কার্ড/ছায়া/গোল কোণ নেই — কাগজের রং, কালির রেখা, কলাম বিভাজক।
+   1. Tokens   2. Base   3. Masthead / Mini header / Menu   4. Flash
+   5. Stories  6. Front page & sections   7. Category   8. Article
+   9. Footer   10. Admin   11. Responsive
+   ===================================================================== */
+
+/* ---------- 1. TOKENS ------------------------------------------------ */
+:root{
+  --paper:#ffffff;          /* সাদা */
+  --sheet:#ffffff;          /* ইনপুট/প্যানেল */
+  --tint:#f1f5f9;
+  --ink:#151412;            /* কালি */
+  --ink-2:#3b3833;
+  --muted:#6b6b6b;
+  --hair:#e5e7eb;           /* সরু রেখা */
+  --rule:#151412;           /* মোটা রেখা */
+  /* ব্র্যান্ড রং — নীল (সাইটে কোথাও সবুজ নেই) */
+  --accent:#1d4ed8;
+  --on-accent:#ffffff;
+  --accent-soft:#dbeafe;
+  --gold:#0891b2;           /* এক্সক্লুসিভ চিহ্ন — সায়ান */
+  --teal:#1e40af;           /* দ্বিতীয় রং — গাঢ় নীল */
+  --teal-soft:#ffffff;      /* হালকা আভা নেই — সাদা */
+  --ok:#1e40af; --ok-soft:#dbeafe;
+  --warn:#0e7490; --warn-soft:#e0f7fa;   /* সতর্কতা (লোকাল মোড, খসড়া) — হালকা সায়ান */
+  --wrap:1280px;
+  --col-gap:28px;
+  --r:8px;                  /* বাক্স/ছবির কোণ */
+  --r-sm:6px;               /* বোতাম/ইনপুটের কোণ */
+  --head:"Tiro Bangla","Nirmala UI","Shonar Bangla",Georgia,serif;   /* পুরো সাইটের ফন্ট: Tiro Bangla */
+  --ui:"Tiro Bangla","Nirmala UI","Shonar Bangla",Georgia,serif;
+  --read-size:1.15rem;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  /* বাদামি আভা নেই — ঠান্ডা কালো, সবুজ-সায়ান ব্র্যান্ড রং */
+  --paper:#0f1115;
+  --sheet:#171a20;
+  --tint:#1f232b;
+  --ink:#e8eaed;
+  --ink-2:#c4c8cf;
+  --muted:#8b919a;
+  --hair:#2c313a;
+  --rule:#e8eaed;
+  --accent:#60a5fa;
+  --on-accent:#172554;
+  --accent-soft:#172554;
+  --gold:#22d3ee;
+  --teal:#22d3ee;
+  --teal-soft:#0b2830;
+  --ok:#60a5fa; --ok-soft:#172554;
+  --warn:#67e8f9; --warn-soft:#0b2830;
+  color-scheme:dark;
+}
+
+/* ---------- 2. BASE -------------------------------------------------- */
+/* পেজ বদলের সময় সাদা ঝলক নয় — ০.৩ সেকেন্ডের নরম ফেড (Chrome/Edge/Safari) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--ui);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background-color .3s ease,color .3s ease;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--head);margin:0;line-height:1.3;font-weight:700}
+p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+body.no-scroll{overflow:hidden}
+
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 28px}
+
+/* ছোট লেবেল — অক্ষরের মাঝে ফাঁক, পত্রিকার বিভাগ-চিহ্নের মতো */
+.label{font-family:var(--ui);font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--accent)}
+.label--ink{color:var(--ink)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;
+  border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:var(--r-sm);
+  font-weight:700;font-size:.9rem;letter-spacing:.04em;transition:background .15s,color .15s;white-space:nowrap;
+}
+.btn svg{width:17px;height:17px}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn--primary{background:var(--ink);color:var(--paper)}
+.btn--primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn--ghost{border-color:var(--hair)}
+.btn--ghost:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.iconbtn{width:42px;height:42px;display:grid;place-items:center;border:0;background:transparent;color:var(--ink)}
+.iconbtn svg{width:22px;height:22px}
+.iconbtn:hover{color:var(--accent)}
+
+.sk{background:var(--tint);animation:sk 1.2s ease-in-out infinite alternate}
+.sk-img{aspect-ratio:3/2}
+.sk-line{height:14px;margin-top:12px}
+@keyframes sk{from{opacity:.55}to{opacity:1}}
+
+/* ---------- 3. MASTHEAD ---------------------------------------------- */
+.skel-head{padding:18px 0 16px;border-top:4px solid var(--accent);border-bottom:3px double var(--rule)}
+.skel-head .wrap{display:flex;align-items:center;gap:14px}
+.skel-head .mark{width:46px;height:46px;font-size:1.5rem}
+.skel-head b{font-family:var(--head);font-size:2rem;font-weight:800}
+
+/* নামের প্রথম অক্ষর দিয়ে বানানো চিহ্ন (লোগোর জায়গায়) */
+.mark{
+  display:inline-grid;place-items:center;flex:none;width:58px;height:58px;
+  background:var(--accent);color:var(--on-accent);font-family:var(--head);font-weight:800;font-size:1.9rem;line-height:1;
+}
+.mini__name .mark{width:32px;height:32px;font-size:1.05rem}
+.footer__name .mark{width:44px;height:44px;font-size:1.4rem}
+
+.press{padding-top:14px;border-top:4px solid var(--accent)}
+.dateline{
+  display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;
+  font-size:.8rem;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--hair);
+}
+.dateline__date{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.dateline__today{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.dateline__bn::before{content:"·";margin-right:8px}
+.dateline__date svg{width:14px;height:14px}
+.dateline__right{display:flex;justify-content:flex-end;align-items:center;gap:6px}
+.dateline .iconbtn{width:36px;height:36px}
+.dateline .iconbtn svg{width:19px;height:19px}
+
+/* লোগো ও নাম বাঁ কোণে, এক সারিতে — কম জায়গা নেয় */
+.nameplate{display:flex;align-items:center;padding:16px 0 14px;gap:12px}
+.nameplate__brand{display:flex;align-items:center;gap:14px;min-width:0}
+.nameplate .mark{width:46px;height:46px;font-size:1.5rem}
+.nameplate__name{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.1;letter-spacing:-.01em}
+.nameplate__tools{display:none}
+/* ফোনের নীল বার (☰ সব বিভাগ + সার্চ) — বড় পর্দায় লুকানো */
+.mainnav__mobile{display:none;align-items:center;justify-content:space-between;height:48px}
+.mainnav__btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 4px;border:0;background:none;color:var(--navink);font-weight:700;font-size:1rem}
+.mainnav__btn svg{width:22px;height:22px}
+
+.mainnav{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);position:relative}
+.mainnav::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--rule)}
+/* লিংকগুলো পুরো প্রস্থ জুড়ে সমান ফাঁকে ছড়ানো; মাঝে খাড়া দাগ নেই */
+.mainnav__in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding-top:6px;padding-bottom:6px}
+.mainnav a{
+  position:relative;padding:8px 10px;font-family:var(--head);font-weight:600;font-size:1.05rem;color:var(--ink-2);
+  transition:color .2s;
+}
+/* হোভারে নিচে রঙিন দাগ — মাঝখান থেকে দুই দিকে খুলে যায় */
+.mainnav a::after{
+  content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;
+  background:var(--accent);transform:scaleX(0);transition:transform .25s ease;
+}
+.mainnav a:hover{color:var(--accent)}
+.mainnav a:hover::after,.mainnav a.is-active::after{transform:scaleX(1)}
+.mainnav a.is-active{color:var(--accent)}
+/* মেনুর দল (সারাদেশ ▾, অন্যান্য ▾) — মাউস রাখলে বা কিবোর্ডে ফোকাসে নিচে বিভাগের তালিকা */
+.mainnav__dd{position:relative;display:flex}
+.mainnav__caret{display:inline-block;margin-left:6px;border:5px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:3px;transition:transform .2s}
+.mainnav__dd:hover .mainnav__caret,.mainnav__dd:focus-within .mainnav__caret{transform:rotate(180deg)}
+.mainnav__drop{position:absolute;top:100%;left:0;z-index:70;min-width:190px;padding:6px 0;background:var(--sheet);
+  border:1px solid var(--hair);border-top:3px solid var(--navbg);box-shadow:0 14px 30px rgba(0,0,0,.16);
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s}
+.mainnav__dd:last-child .mainnav__drop{left:auto;right:0}
+.mainnav__dd:hover .mainnav__drop,.mainnav__dd:focus-within .mainnav__drop{opacity:1;visibility:visible;transform:none}
+.mainnav.mainnav .mainnav__drop a,.mainnav.mainnav .mainnav__drop a[data-cat]{display:block;padding:9px 16px;font-size:1rem;color:var(--ink-2);opacity:1;white-space:nowrap}
+.mainnav.mainnav .mainnav__drop a::after{display:none}
+/* হোভারে সাদা হয়ে না যায় — নেভের সাদা-লেখার নিয়মের চেয়ে জোরালো ([data-cat] সহ) */
+.mainnav.mainnav .mainnav__drop a:hover,.mainnav.mainnav .mainnav__drop a.is-active,
+.mainnav.mainnav .mainnav__drop a[data-cat]:hover,.mainnav.mainnav .mainnav__drop a[data-cat].is-active{background:#dbeafe;color:var(--navbg)}
+/* পাশের ☰ মেনুতে দলের ভেতরের বিভাগ — একটু ভেতরে, ছোট */
+.menu__grid a.menu__sub{padding:8px 14px 8px 32px;font-size:.98rem;font-weight:600}
+
+/* লোকাল মোড সতর্কতা */
+.localbar{background:var(--warn-soft);color:var(--warn);font-size:.85rem;border-bottom:1px solid var(--hair)}
+.localbar .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding-top:9px;padding-bottom:9px;text-align:center}
+.localbar a,.localbar button{font-weight:700;text-decoration:underline;color:inherit}
+.localbar button{border:0;background:none;padding:0;cursor:pointer}
+.localbar__help{max-width:720px;margin:0 auto;padding:0 0 12px;font-size:.85rem;line-height:1.7;text-align:left}
+.localbar__help ol{margin:6px 0 0;padding-left:1.3em}
+.localbar__help code{background:rgba(0,0,0,.07);padding:1px 6px;border-radius:4px}
+
+/* স্ক্রল করলে ওপরে ছোট হেডার */
+.mini{
+  position:fixed;left:0;right:0;top:0;z-index:60;background:var(--paper);border-bottom:1px solid var(--rule);
+  transform:translateY(-101%);transition:transform .3s ease;
+}
+.mini.is-on{transform:none}
+.mini__in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;height:58px}
+.mini__name{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--head);font-weight:800;font-size:1.25rem;min-width:0}
+.mini__name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini__right{display:flex;gap:2px}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+
+/* সার্চ বার — নেভের নিচে খুলে যায় */
+.searchbar{border-bottom:1px solid var(--rule);background:var(--sheet);display:none}
+.searchbar.is-open{display:block}
+.searchbar form{display:flex;align-items:center;gap:14px;padding:18px 0}
+.searchbar input{flex:1;min-width:0;border:0;border-bottom:2px solid var(--ink);background:transparent;padding:8px 0;font-family:var(--head);font-size:1.5rem;outline:none}
+.searchbar input::placeholder{color:var(--muted)}
+
+/* মেনু — বাঁ দিক থেকে আসা প্যানেল, পেছনের পাতা আবছা */
+.menu{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.menu.is-open{opacity:1;visibility:visible}
+.menu__panel{
+  position:absolute;top:0;bottom:0;left:0;width:min(320px,82vw);display:flex;flex-direction:column;
+  background:var(--paper);border-radius:0 var(--r) var(--r) 0;box-shadow:6px 0 24px rgba(0,0,0,.18);
+  transform:translateX(-100%);transition:transform .28s ease;
+}
+.menu.is-open .menu__panel{transform:none}
+.menu .wrap{padding:0 18px}
+.menu__top{display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:3px double var(--rule)}
+.menu__top b{font-family:var(--head);font-size:1.15rem;font-weight:800}
+.menu__body{flex:1;overflow-y:auto;padding:18px 0 28px}
+.menu form{display:flex;gap:10px;border-bottom:2px solid var(--ink);margin-bottom:16px}
+.menu form input{flex:1;min-width:0;border:0;background:transparent;padding:8px 0;font-family:var(--head);font-size:1.1rem;outline:none}
+.menu__grid{display:flex;flex-direction:column;gap:2px;list-style:none;margin:0;padding:0}
+/* হোভারে বাঁ পাশে রঙিন দাগ আর হালকা রঙিন পটভূমি */
+.menu__grid a{
+  display:block;padding:11px 14px;border-left:3px solid transparent;border-radius:0 var(--r-sm) var(--r-sm) 0;
+  font-family:var(--head);font-weight:700;font-size:1.08rem;color:var(--ink-2);
+  transition:background-color .2s,border-color .2s,color .2s;
+}
+.menu__grid a:hover,.menu__grid a.is-active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- 4. FLASH (ঘুরে আসা শিরোনাম) ------------------------------ */
+.flash{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.flash__label{display:flex;align-items:center;gap:8px}
+.flash__label i{width:9px;height:9px;background:var(--accent);border-radius:50%;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.flash__view{position:relative;height:1.7em;overflow:hidden;font-family:var(--head);font-weight:600;font-size:1.05rem}
+.flash__item{position:absolute;inset:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.flash__item.is-on{transform:none}
+.flash__item.is-out{transform:translateY(-110%)}
+.flash__item:hover{color:var(--accent)}
+.flash__ctrl{display:flex;align-items:center;gap:4px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.flash__ctrl button{width:30px;height:30px;border:1px solid var(--hair);background:transparent;display:grid;place-items:center}
+.flash__ctrl button:hover{border-color:var(--ink)}
+.flash__ctrl svg{width:14px;height:14px}
+.flash__count{min-width:46px;text-align:center}
+
+/* ---------- 5. STORIES ----------------------------------------------- */
+.st{display:flex;flex-direction:column;gap:8px;min-width:0}
+.st__img{display:block;position:relative;overflow:hidden;background:var(--tint);aspect-ratio:3/2}
+.st__img img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:filter .3s,transform .6s}
+.st__img:hover img{filter:saturate(1.1);transform:scale(1.03)}
+.st__img + *{margin-top:6px}
+.st__kick{display:flex;flex-wrap:wrap;gap:4px 12px}
+/* "এক্সক্লুসিভ" চিহ্ন — সোনালি ছোট ট্যাগ (সোনালি রং শুধু এক্সক্লুসিভের জন্য) */
+.st__kick .ex,.story__kick .ex{display:inline-flex;align-items:center;gap:4px;padding:3px 10px 2px;border-radius:5px;
+  background:var(--accent);color:var(--on-accent);letter-spacing:.06em}
+.st__kick .ex svg,.story__kick .ex svg{width:12px;height:12px}
+.st__h{font-size:1.12rem;line-height:1.38;font-weight:700;text-wrap:pretty}
+.st__h a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .3s,color .2s}
+.st__h a:hover{color:var(--accent);background-size:100% 1.5px}
+.st__dek{color:var(--ink-2);font-size:.95rem;line-height:1.65}
+.st__meta{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.76rem;color:var(--muted)}
+.st__meta span + span::before{content:"/";margin-right:10px;color:var(--hair)}
+.st--xl .st__h{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.2;font-weight:800;letter-spacing:-.01em}
+.st--xl .st__dek{font-size:1.08rem;font-family:var(--head)}
+/* প্রধান খবরে শিরোনাম আগে, ছবি পরে — পত্রিকার প্রথম পাতার মতো */
+.st--xl .st__img{order:5;margin-top:10px}
+.st--xl .st__h{order:2}
+.st--xl .st__dek{order:3}
+.st--xl .st__meta{order:4}
+.st--lg .st__h{font-size:clamp(1.3rem,2.1vw,1.65rem);line-height:1.28;font-weight:800}
+.st--sm .st__h{font-size:1rem}
+.st--center{text-align:center;align-items:center}
+.st--center .st__kick{justify-content:center}
+
+/* আনুভূমিক ফিচার: বাঁয়ে ছবি, ডানে লেখা */
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--col-gap);align-items:start}
+.ft .st__img{aspect-ratio:16/10}
+.ft__text{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+
+/* টেক্সট-শুধু ব্রিফ */
+.br{display:grid;gap:3px;padding:12px 0;border-top:1px solid var(--hair)}
+.br:first-child{border-top:0;padding-top:0}
+.br time{font-size:.74rem;font-weight:700;color:var(--teal);letter-spacing:.04em}
+.br span{font-family:var(--head);font-weight:600;font-size:1rem;line-height:1.42}
+.br:hover span{color:var(--accent)}
+
+/* "সাম্প্রতিক খবর" — বড় রঙিন সংখ্যা + শিরোনাম */
+.rl{list-style:none;margin:0;padding:0}
+.rl li + li{border-top:1px solid var(--hair)}
+.rl__item{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:12px;align-items:start;padding:12px 0}
+.rl li:first-child .rl__item{padding-top:0}
+.rl__num{font-family:var(--head);font-weight:800;font-size:1.7rem;line-height:1;color:var(--accent);text-align:center}
+.rl__title{display:block;font-family:var(--head);font-weight:600;font-size:1rem;line-height:1.42;transition:color .2s}
+.rl__meta{display:block;margin-top:4px;font-size:.74rem;font-weight:700;color:var(--muted);letter-spacing:.03em}
+.rl__item:hover .rl__title{color:var(--accent)}
+
+/* আর্কাইভ সারি */
+.ix{display:grid;grid-template-columns:110px minmax(0,1fr) 180px;gap:var(--col-gap);padding:22px 0;border-top:1px solid var(--hair);align-items:start}
+.ix:first-child{border-top:0}
+.ix__when{font-size:.78rem;color:var(--muted);line-height:1.5;padding-top:4px}
+.ix__when b{display:block;font-family:var(--head);font-size:1.6rem;color:var(--ink);line-height:1}
+.ix .st__h{font-size:1.3rem}
+.ix .st__img{aspect-ratio:3/2}
+
+/* ভিডিও */
+.vd .st__img::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.55))}
+.vd__play{position:absolute;left:12px;bottom:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:.75rem;font-weight:700;letter-spacing:.1em}
+.vd__play span{width:34px;height:34px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center}
+.vd__play svg{width:14px;height:14px;margin-left:2px}
+
+/* ---------- ফটো ও ভিডিও গ্যালারি (সাইটের পাতা) ------------------------------ */
+.gthumb{background:var(--tint)}
+.ph__count{position:absolute;right:10px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;
+  border-radius:5px;background:rgba(0,0,0,.6);color:#fff;font-size:.78rem;font-weight:700}
+.ph__count svg{width:13px;height:13px}
+.ggallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px var(--col-gap);margin-top:30px}
+.ggallery .st__h{font-size:1.08rem}
+
+/* পর্দাজোড়া দেখার বাক্স — ছবি বড় করে, ভিডিও মাঝখানে */
+.lbox{position:fixed;inset:0;z-index:150;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:rgba(8,10,14,.97);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
+.lbox[hidden]{display:none}
+.lbox__bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.lbox__count{font-size:.9rem;font-weight:700;opacity:.85}
+.lbox__x{width:42px;height:42px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff}
+.lbox__x svg{width:20px;height:20px}
+.lbox__stage{display:grid;place-items:center;padding:0 64px;min-height:0}
+.lbox__stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lbox__video{width:min(1100px,100%);aspect-ratio:16/9;max-height:100%}
+.lbox__video iframe{width:100%;height:100%;border:0;border-radius:8px;background:#000}
+.lbox__nav{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
+.lbox__nav[hidden],.lbox.is-video .lbox__nav{display:none}
+.lbox__nav svg{width:22px;height:22px}
+.lbox__nav--prev{left:12px}
+.lbox__nav--prev svg{transform:rotate(180deg)}
+.lbox__nav--next{right:12px}
+.lbox__nav:hover,.lbox__x:hover{background:rgba(255,255,255,.26)}
+.lbox__cap{max-width:900px;width:100%;margin:0 auto;padding:14px 20px 22px;text-align:center}
+.lbox__cap b{display:block;font-family:var(--head);font-size:1.15rem}
+.lbox__cap span{display:block;margin-top:4px;font-size:.9rem;opacity:.8}
+@media (max-width:760px){
+  .lbox__stage{padding:0 8px}
+  .lbox__nav{top:auto;bottom:90px;margin-top:0}
+  .ggallery{grid-template-columns:1fr 1fr;gap:20px 14px}
+}
+@media (max-width:420px){.ggallery{grid-template-columns:1fr}}
+
+/* মতামত */
+.op{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start}
+.op__face{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--head);font-size:1.6rem;font-weight:800}
+.op__who{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.op .st__h{font-style:italic;font-size:1.2rem}
+
+/* খালি অবস্থা — সাদা বাক্স, নীল বর্ডার ধীরে ধীরে উজ্জ্বল হয় */
+.empty{
+  text-align:center;padding:60px 20px;margin:28px 0;
+  border:1.5px solid rgba(29,78,216,.35);background:#fff;
+  animation:emptyGlow 6s ease-in-out infinite;
+}
+@keyframes emptyGlow{
+  0%,100%{border-color:rgba(29,78,216,.25);box-shadow:0 0 0 0 rgba(29,78,216,0)}
+  50%{border-color:rgba(29,78,216,.55);box-shadow:0 0 18px 0 rgba(29,78,216,.12)}
+}
+@media (prefers-reduced-motion:reduce){.empty{animation:none}}
+.empty h3{font-size:clamp(1.5rem,3vw,2rem);font-weight:800}
+.empty p{color:var(--muted);margin-top:10px;font-family:var(--head);font-style:italic}
+
+/* ---------- 6. FRONT PAGE & SECTIONS --------------------------------- */
+.front{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) minmax(0,1fr);margin-top:26px}
+.front > *{padding:0 var(--col-gap)}
+.front > *:first-child{padding-left:0}
+.front > *:last-child{padding-right:0}
+.front > * + *{border-left:1px solid var(--hair)}
+.front__latest .label{display:block;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid var(--rule)}
+/* প্রচ্ছদ: বাঁয়ে সাম্প্রতিক ৪টি খবর (২×২), ডানে "সর্বশেষ" ১–৫ তালিকা */
+.front--home{grid-template-columns:minmax(0,2.6fr) minmax(0,1fr)}
+.front__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px var(--col-gap);align-content:start}
+.front__side{display:flex;flex-direction:column}
+.front__side > .st{padding:18px 0;border-top:1px solid var(--hair)}
+.front__side > .st:first-child{padding-top:0;border-top:0}
+.front--cat{grid-template-columns:minmax(0,2.15fr) minmax(0,1fr)}
+
+/* প্রচ্ছদের প্রথম সারি: বাঁয়ে বড় প্রধান খবর, ডানে ২×২ — ছবির ওপর শিরোনাম।
+   লেখার পেছনে নিচ থেকে কালো গ্রেডিয়েন্ট, তাই যেকোনো ছবিতে সাদা লেখা পড়া যায়।
+   কোণ চোখা (border-radius নেই)।                                             */
+.front--home{display:block}
+.front--home > *{padding:0;border:0}
+.hero{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ov{position:relative;min-width:0;overflow:hidden;background:#111}
+.ov--lead{grid-row:span 2;min-height:300px}
+.ov__link{display:block;height:100%;color:#fff}
+.ov img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s}
+.ov--lead img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.ov__link:hover img{transform:scale(1.04)}
+.ov__text{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  padding:56px 14px 12px;background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 42%,rgba(0,0,0,0) 100%)}
+.ov__h{color:#fff;font-size:1.06rem;line-height:1.45;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.6);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ov--lead .ov__text{padding:140px 22px 20px;gap:12px}
+.ov--lead .ov__h{font-size:clamp(1.15rem,1.8vw,1.55rem);line-height:1.38;font-weight:800;-webkit-line-clamp:4}
+.front__more{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);margin-top:34px}
+.front__more > *{padding:0 var(--col-gap)}
+.front__more > *:first-child{padding-left:0}
+.front__more > *:last-child{padding-right:0}
+.front__more > * + *{border-left:1px solid var(--hair)}
+/* প্রচ্ছদের প্রথম সারি ও প্রতিটি বিভাগের অংশে ৭টি পর্যন্ত খবর থাকে — বড় পর্দায় দেখায়
+   যথাক্রমে বড়টি + ৪টি এবং ৪টি; বাকিগুলো শুধু ফোনে (১টি বড় + ৬টি ছোট, ২×৩) */
+.hero > .ov:nth-child(n+6){display:none}
+.cols--desk > *:nth-child(n+5){display:none}
+
+.topics .label{background:var(--accent);color:var(--on-accent);padding:2px 8px}
+.topics{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 0;margin-top:34px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.topics .label{margin-right:16px}
+.topics a{font-family:var(--head);font-weight:600;font-size:.98rem}
+.topics a:hover{color:var(--accent)}
+.topics a + a::before{content:"/";margin:0 12px;color:var(--hair);font-weight:400}
+
+.section{margin-top:56px}
+.desk{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-top:3px solid var(--rule);padding-top:10px;margin-bottom:22px;position:relative}
+.desk::before{content:"";position:absolute;left:0;top:-3px;width:84px;height:3px;background:var(--accent)}
+.desk h2{font-size:clamp(1.45rem,2.6vw,1.9rem);font-weight:800}
+.desk__more{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.desk__more svg{width:15px;height:15px;transition:transform .2s}
+.desk__more:hover{color:var(--accent)}
+.desk__more:hover svg{transform:translateX(4px)}
+
+/* কলাম সারি — রেখা দিয়ে আলাদা */
+/* খবরের কলাম — সব কলাম ঠিক সমান চওড়া (তাই সব ছবিও এক মাপের); মাঝের ফাঁকের ঠিক
+   মাঝখানে সরু খাড়া দাগ। (আগে দাগের জন্য দুই পাশে প্যাডিং ছিল, তাতে মাঝের কলামগুলো
+   সরু হয়ে ছবি ছোট দেখাত।) */
+.cols{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));column-gap:calc(var(--col-gap) * 2)}
+.cols > *{position:relative;min-width:0}
+.cols > * + *::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--col-gap) * -1);border-left:1px solid var(--hair);pointer-events:none}
+/* কয়েক সারির ছবিসহ খবর (খবরের পাতার নিচে) — সমান কলাম, সাধারণ ফাঁক, পাশের দাগ নেই */
+.cols--grid{column-gap:var(--col-gap);row-gap:34px}
+.cols--grid > *{padding:0!important}
+.cols--grid > *::before{display:none}
+
+.lay-a{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
+.lay-a > *:first-child{padding-right:var(--col-gap)}
+.lay-a > *:last-child{padding-left:var(--col-gap);border-left:1px solid var(--hair)}
+
+.numbered .st{counter-increment:n}
+.numbered{counter-reset:n}
+.numbered .st::before{content:counter(n,bengali);font-family:var(--head);font-size:2.4rem;font-weight:800;line-height:1;color:var(--accent)}
+
+/* আমার এলাকার খবর — শুধু বিভাগ / জেলা / উপজেলা */
+.locale{margin-top:56px;padding:34px 40px;border:1.5px solid var(--teal);background:var(--teal-soft);position:relative}
+.locale::before{content:"";position:absolute;inset:5px;border:1px solid var(--hair);pointer-events:none}
+.locale .label{display:block;margin-bottom:14px;position:relative;color:var(--teal)}
+.locale__form{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-family:var(--ui)}
+.locale__form select{
+  appearance:none;-webkit-appearance:none;width:100%;border:1.5px solid var(--accent);border-radius:var(--r-sm);
+  font:inherit;font-size:1.05rem;font-weight:600;color:var(--ink);padding:12px 40px 12px 14px;cursor:pointer;
+  background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px;
+}
+.locale__form select:disabled{opacity:.45;cursor:not-allowed}
+.locale__form select option{font-family:var(--ui);font-size:1rem;color:#151412;background:#fff}
+
+.vband{margin-top:64px;padding:40px 0 48px;background:#0f1115;color:#e8eaed}
+.vband .desk{border-top-color:#e8eaed}
+.vband .cols > * + *{border-left-color:#2c313a}
+.vband .st__meta{color:#8b919a}
+
+/* ---------- 7. CATEGORY ---------------------------------------------- */
+.sheethead{text-align:center;padding:34px 0 26px;border-bottom:3px double var(--rule)}
+.crumbs{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);letter-spacing:.06em}
+.crumbs svg{width:12px;height:12px}
+.crumbs a:hover{color:var(--accent)}
+.sheethead h1{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800;margin-top:10px;letter-spacing:-.015em;line-height:1.1}
+.sheethead p{color:var(--ink-2);margin-top:12px;font-family:var(--head);font-style:italic}
+/* খবর থাকলে মাথাটি ছোট — শুধু বিভাগের নাম (বড় নাম ও নিচের লাইন নেই) */
+.sheethead.is-compact{padding:14px 0 12px}
+.sheethead.is-compact h1,.sheethead.is-compact p,.sheethead.is-compact .label{display:none!important}
+.sheethead.is-compact .crumbs{font-size:1.05rem;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+
+/* তথ্যের পাতা (আমাদের সম্পর্কে, যোগাযোগ, নীতিমালা, বিজ্ঞাপন) */
+.prose{max-width:720px;margin:0 auto;padding:36px 0 64px;font-family:var(--head);font-size:var(--read-size);line-height:1.85;color:var(--ink-2)}
+.prose > * + *{margin-top:16px}
+.prose h2{font-size:1.4rem;color:var(--ink);margin-top:34px;padding-top:14px;border-top:1px solid var(--hair)}
+.prose ul{padding-left:1.3em}
+.prose li + li{margin-top:6px}
+.prose a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.prose__facts{display:grid;grid-template-columns:max-content 1fr;gap:10px 22px;margin:24px 0 0;padding:20px 24px;border:1.5px solid var(--accent);background:var(--accent-soft)}
+.prose__facts dt{font-family:var(--ui);font-weight:700;color:var(--accent)}
+.prose__facts dd{margin:0;color:var(--ink)}
+.prose__note{font-size:.95rem;font-style:italic;color:var(--muted)}
+
+
+/* ---------- 8. ARTICLE ----------------------------------------------- */
+/* খবরের পাতা: শিরোনামের অংশ বাঁয়ে (চওড়া), ছবি ও মূল লেখা মাঝখানে */
+.story{max-width:none;margin:0;padding-top:34px;position:relative}
+.story__head{text-align:left}
+.story__head .crumbs{justify-content:flex-start}
+.story__kick{display:flex;justify-content:flex-start;gap:14px;margin-top:16px}
+.story__kick .ex{color:var(--gold);display:inline-flex;gap:4px;align-items:center}
+.story__kick svg{width:12px;height:12px}
+.story__title{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;line-height:1.18;margin-top:14px;letter-spacing:-.015em;text-wrap:wrap}   /* প্রথম লাইন পুরো চওড়া ভরে তারপর পরের লাইনে (সমান ভাগ নয়) */
+.story__sub{font-family:var(--head);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.35rem);color:var(--ink-2);margin-top:16px;line-height:1.5}
+.story__by{
+  display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:6px 14px;margin-top:26px;padding:12px 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:.84rem;color:var(--muted);
+}
+.story__by b{color:var(--ink);font-family:var(--head);font-size:.98rem}
+.story__by span{display:inline-flex;align-items:center;gap:5px}
+.story__by svg{width:14px;height:14px}
+.story__tools{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem}
+.story__tools button{border:1px solid var(--hair);background:transparent;height:34px;padding:0 12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.story__tools button:hover{border-color:var(--ink)}
+.story__tools svg{width:15px;height:15px}
+
+/* ছবি খবরের কলামের মাপেই থাকে (আগে পর্দাজোড়া হয়ে পাশের জিনিস ঢেকে দিত) */
+.story__fig{width:100%;max-width:780px;margin:6px auto 0;position:relative}
+.story__fig .st__img{aspect-ratio:16/9}
+/* ছবির ক্যাপশন — বাঁ পাশে স্পষ্ট খাড়া দাগ */
+.story__fig figcaption{max-width:780px;margin:12px auto 0;font-size:.85rem;line-height:1.6;color:var(--ink-2);font-family:var(--head);padding:2px 0 2px 12px;border-left:3px solid var(--accent)}
+
+.story__body{max-width:680px;margin:36px auto 0;font-family:var(--head);font-size:var(--read-size);--lh:1.95;line-height:var(--lh);overflow-wrap:anywhere}
+/* অনুচ্ছেদের মাঝের ফাঁকা = লাইনের মাঝের ফাঁকার ২.২৫ গুণ (--para-gap) — দুইবার এন্টার
+   চাপার চেয়ে একটু বেশি। লাইনের মাঝের ফাঁকা = (লাইন-উচ্চতা − ১) অক্ষর; অনুচ্ছেদের মাঝে
+   সেটুকু এমনিতেই থাকে, তাই বাড়তি margin = (২.২৫ − ১) × লাইনের ফাঁকা।
+   এটি নকশার নিয়ম, তাই আগে আপলোড করা সব খবরেও সঙ্গে সঙ্গে খাটে। */
+.story__body{--para-gap:2.25}
+.story__text > * + *{margin-top:calc((var(--para-gap) - 1) * (var(--lh) - 1) * 1em)}
+/* লেখার ভেতরের ফরম্যাটিং */
+.story__text b,.story__text strong{font-weight:800;color:var(--ink)}
+.story__text u{text-decoration-thickness:1.5px;text-underline-offset:4px}
+.story__text h3{font-size:1.3em;font-weight:800;line-height:1.4;margin-top:1.6em;padding-left:12px;border-left:4px solid var(--accent)}
+.story__text mark{background:linear-gradient(transparent 12%,color-mix(in srgb,var(--accent) 28%,var(--paper)) 12%,color-mix(in srgb,var(--accent) 28%,var(--paper)) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* লিংক — আশপাশের লেখা থেকে আলাদা: রঙিন, মোটা, নিচে হালকা দাগ; হোভারে পটভূমি */
+.story__text a{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-decoration-thickness:2px;text-underline-offset:4px;border-radius:3px;transition:background-color .2s,text-decoration-color .2s}
+.story__text a:hover{background:var(--accent-soft);text-decoration-color:currentColor}
+.story__text a[target="_blank"]::after{content:"↗";font-size:.75em;margin-left:2px;vertical-align:super;line-height:0}
+.story__text ul,.story__text ol{padding-left:1.4em}
+.story__text li + li{margin-top:.35em}
+.story__text li::marker{color:var(--accent);font-weight:800}
+/* উদ্ধৃতি — বাঁয়ে মোটা রঙিন দাগ, হালকা পটভূমি, বড় উদ্ধৃতি-চিহ্ন */
+.story__text blockquote{
+  position:relative;margin:1.8em 0;padding:18px 20px 18px 56px;border-left:4px solid var(--accent);border-radius:0 var(--r) var(--r) 0;
+  background:var(--accent-soft);font-weight:600;font-size:1.12em;line-height:1.7;font-style:italic;color:var(--ink)}
+.story__text blockquote::before{content:"“";position:absolute;left:14px;top:2px;font-size:3.4em;line-height:1;color:var(--accent);font-style:normal}
+/* অ্যাডমিনের এডিটর থেকে আসা বাকি ফরম্যাট — শিরোনাম, ছবি, ভিডিও, টেবিল, দাগ, কোড */
+.story__text h2{font-size:1.5em;font-weight:800;line-height:1.35;margin-top:1.6em}
+.story__text h4{font-size:1.12em;font-weight:800;line-height:1.45;margin-top:1.4em}
+.story__text img{display:block;max-width:100%;height:auto;margin-inline:auto}
+.story__text iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.story__text hr{border:0;border-top:1px solid var(--hair);margin:2em 0}
+.story__text table{width:100%;border-collapse:collapse;font-size:.92em;display:block;overflow-x:auto}
+.story__text th,.story__text td{padding:8px 10px;border:1px solid var(--hair);text-align:left;vertical-align:top}
+.story__text th{background:var(--tint);font-weight:800}
+.story__text code{font-family:inherit;padding:1px 5px;background:var(--tint);font-size:.9em}
+.story__text pre{font-family:inherit;white-space:pre-wrap;padding:12px 14px;background:var(--tint);overflow-x:auto;font-size:.88em;line-height:1.6}
+.story__text sub,.story__text sup{font-size:.7em}
+/* খবর শেষে "আরও পড়ুন" — ২টি লিংক */
+.readmore{margin-top:2em;padding:14px 0 4px;border-top:3px solid var(--accent);display:flex;flex-direction:column}
+.readmore__label{font-size:.82rem;font-weight:800;letter-spacing:.04em;color:var(--accent);margin-bottom:4px}
+.readmore__item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--hair);font-weight:700;font-size:1.02rem;line-height:1.5;color:var(--ink)}
+.readmore__item svg{flex:none;width:16px;height:16px;margin-top:5px;color:var(--accent)}
+.readmore__item:hover span{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.pullquote{
+  margin:1.8em 0;padding:18px 0;border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-weight:700;font-size:1.3em;line-height:1.5;text-align:center;font-style:italic;
+}
+/* বিষয় — খবর শেষ হতেই; ওপরে ও নিচে একটি করে দাগ, মাঝে "বিষয়" ও বিষয়গুলো */
+.story__tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:2em;padding:14px 0;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-family:var(--head)}
+.story__tags-label{font-weight:700;color:var(--ink);margin-right:4px}
+.story__tags a{padding:3px 12px;background:var(--tint);color:var(--ink-2);font-size:.92em;transition:background-color .2s,color .2s}
+.story__tags a:hover{background:var(--accent);color:var(--on-accent)}
+
+/* শেয়ার আইকনে প্রতিটি মাধ্যমের নিজস্ব রং */
+.sh--fb{--sh:#1877f2}.sh--ms{--sh:#0084ff}.sh--wa{--sh:#1d4ed8}.sh--x{--sh:var(--ink)}
+.sh--tg{--sh:#229ed9}.sh--li{--sh:#0a66c2}.sh--mail{--sh:var(--ink-2)}
+/* ছবির ঠিক ওপরে ছোট গোল শেয়ার আইকনের সারি — ছবি থেকে ৬px ওপরে */
+.sharebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:780px;margin:22px auto 0}
+.sharebar__sep{width:1px;height:22px;margin:0 4px;background:var(--hair)}
+/* অ−, অ+, শেয়ার — শেয়ার আইকনের পাশে ছোট গোল-কোণা বোতাম; প্রিন্ট প্রিভিউ গোল আইকন */
+.sharebar .story__tools button{width:auto;padding:0 12px;border-radius:17px;font-weight:700;font-size:.82rem;display:inline-flex;gap:5px}
+.sharebar .story__tools .story__print{width:34px;padding:0;border-radius:50%;justify-content:center}
+.sharebar a,.sharebar button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--hair);border-radius:50%;
+  background:var(--sheet);color:var(--ink-2);transition:background-color .15s,border-color .15s,color .15s}
+.sharebar svg{width:15px;height:15px}
+.sharebar a.sh{color:var(--sh)}
+.sharebar a.sh:hover{border-color:var(--sh);background:var(--sh);color:#fff}
+.sharebar a.sh--x:hover,.sharebar a.sh--mail:hover,.sharebar button:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+
+.after{margin-top:70px}
+.more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--col-gap)}
+.more-grid .br,.more-grid .br:first-child{border-top:1px solid var(--hair);padding:12px 0}
+@media (max-width:760px){.more-grid{grid-template-columns:1fr}}
+
+/* ---------- 9. FOOTER ------------------------------------------------ */
+.footer{margin-top:80px;border-top:3px double var(--rule);padding:40px 0 84px;text-align:center;background:var(--wash-3)}
+.footer__name{display:inline-flex;align-items:center;gap:12px;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.3rem)}
+.footer__nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-top:20px;font-family:var(--head);font-weight:600}
+.footer__nav a{transition:color .2s}
+.footer__nav a:hover{color:var(--accent)}
+.footer__line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin-top:22px;font-size:.84rem;color:var(--muted)}
+.footer__line a:hover{color:var(--accent)}
+/* সম্পাদক, প্রকাশক, ঠিকানা, ফোন, ইমেইল — সাধারণ লেখা */
+.footer__info{max-width:880px;margin:26px auto 0;font-size:1.05rem;line-height:1.75;color:#111}
+.footer .footer__copy{color:#111}   /* ফুটারের লেখা ধূসর নয়, কালো */
+/* ফোনে: সব লেখা বাঁয়ে, প্রতিটি তথ্য নিজের লাইনে — নাম বা নম্বর মাঝখানে ভাঙে না */
+@media (max-width:760px){
+  .footer__info{font-size:.98rem;text-align:left}
+  .footer__info .footer__item{display:block}
+  .footer__info .footer__dot{display:none}
+  .footer__info .footer__social{justify-content:flex-start}
+}
+.footer__info p{margin:0 0 6px}
+.footer__info b{color:var(--ink);font-weight:700;white-space:nowrap}   /* নাম কখনো দুই লাইনে ভাঙে না */
+.footer__info a{color:var(--accent)}
+.footer__info a:hover{text-decoration:underline}
+.footer__dot{margin:0 8px}
+a.tel{color:var(--accent);white-space:nowrap}
+a.tel:hover{text-decoration:underline}
+.footer__info .footer__social{margin-top:10px}
+.footer__social{display:inline-flex;gap:4px}
+.footer__social a{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--hair)}
+.footer__social a:hover{border-color:var(--ink);color:var(--ink)}
+.footer__social svg{width:15px;height:15px}
+.footer__copy{margin-top:26px;padding-top:16px;border-top:1px solid var(--hair);font-size:.78rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+
+.totop{
+  position:fixed;right:22px;bottom:22px;z-index:50;height:44px;padding:0 14px;border:1.5px solid var(--ink);
+  background:var(--paper);display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.totop svg{width:15px;height:15px}
+.totop.is-on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--ink);color:var(--paper)}
+
+/* ---------- 10. ADMIN ------------------------------------------------ */
+.gate{display:grid;place-items:center;padding:60px 0}
+/* লগইন বাক্স — নরম কিনারা ও ছায়া (সাদা ফ্রেম নেই), ওপরের পট্টি থিমের রঙে */
+.gate .pass{width:100%;max-width:440px;position:relative;overflow:hidden;background:var(--sheet);
+  border:1px solid var(--hair);border-radius:16px;box-shadow:0 20px 44px -20px rgba(0,0,0,.35)}
+.gate .pass::before{content:none}
+.pass__band{background:var(--accent);color:var(--on-accent);padding:14px 22px;display:flex;justify-content:space-between;align-items:center;font-size:.74rem;font-weight:700;letter-spacing:.16em}
+.pass__band svg{width:18px;height:18px}
+.pass__body{padding:30px 30px 34px;position:relative}
+.pass__body h1{font-size:2rem;font-weight:800}
+.pass__body > p{color:var(--muted);margin-top:6px;font-family:var(--head);font-style:italic}
+.pass form{margin-top:24px;display:grid;gap:16px}
+.gate__err{color:var(--danger);font-size:.88rem;font-weight:600;min-height:1.3em}
+
+.field{display:grid;gap:6px}
+.field__label{font-size:.78rem;font-weight:700;letter-spacing:.06em}
+.field__label i{color:var(--accent);font-style:normal}
+.field__hint{font-size:.8rem;color:var(--muted)}
+.field__err{font-size:.82rem;color:var(--accent);font-weight:600}
+.field__err:empty{display:none}
+.input,.field input[type=text],.field input[type=email],.field input[type=password],.field textarea,.field select{
+  width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--hair);border-radius:var(--r-sm);background:var(--paper);font-size:.98rem;
+}
+.field select{appearance:none;-webkit-appearance:none;padding-right:36px;
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2376705f' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/16px}
+.field select:disabled{opacity:.5}
+.input:focus,.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--ink)}
+#fTitle{font-family:var(--head);font-size:1.25rem;font-weight:700}
+
+/* আনলক — ছাপাখানার মতো লাইন ভরে ওঠা */
+.unlock{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;place-items:center;opacity:0;transition:opacity .35s}
+.unlock.is-in{opacity:1}
+.unlock.is-leaving{opacity:0}
+.unlock__box{width:min(420px,86vw);text-align:center}
+.unlock__name{font-family:var(--head);font-weight:800;font-size:1.6rem;padding-bottom:12px;border-bottom:3px double var(--rule)}
+.unlock__lines{display:grid;gap:9px;margin:26px 0}
+.unlock__lines i{display:block;height:9px;background:var(--tint);position:relative;overflow:hidden}
+.unlock__lines i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.unlock__lines i:nth-child(2)::after{transition-delay:.5s}
+.unlock__lines i:nth-child(3)::after{transition-delay:1s}
+.unlock__lines i:nth-child(4)::after{transition-delay:1.5s;width:60%}
+.unlock__lines i:nth-child(4){width:60%}
+.unlock.is-run .unlock__lines i::after{transform:none}
+.unlock.is-done .unlock__lines i::after{background:var(--accent)}
+.unlock__text{font-size:.82rem;font-weight:700;letter-spacing:.2em;transition:opacity .15s}
+.unlock__text.is-out{opacity:0}
+/* "APPROVED" — কোনো ধাক্কা/ঘোরানো নেই, সময় হলে শুধু দেখা দেয় */
+.unlock__stamp{display:inline-block;margin-top:18px;padding:6px 14px;border:2.5px solid var(--accent);color:var(--accent);font-weight:800;letter-spacing:.2em;font-size:.85rem;visibility:hidden}
+.unlock.is-done .unlock__stamp{visibility:visible}
+
+.admin__top{text-align:center;padding:30px 0 22px;border-bottom:3px double var(--rule);margin-bottom:22px}
+.admin__top h1{font-size:clamp(2rem,4.6vw,3rem);font-weight:800;margin-top:8px}
+.admin__top p{color:var(--muted);font-family:var(--head);font-style:italic;margin-top:6px}
+.admin__top .btn{margin-top:16px}
+
+.admin__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-bottom:22px}
+.stat{padding:14px 18px;text-align:center}
+.stat + .stat{border-left:1px solid var(--hair)}
+.stat b{display:block;font-family:var(--head);font-size:2.2rem;font-weight:800;line-height:1.1}
+.stat span{font-size:.76rem;color:var(--muted);letter-spacing:.08em;font-weight:700}
+.stat--live b{color:var(--ok)}
+.stat--draft b{color:var(--warn)}
+
+.mode{padding:14px 18px;font-size:.9rem;line-height:1.65;margin-bottom:22px;border-left:4px solid currentColor}
+.mode strong{display:block;font-size:.98rem;margin-bottom:3px}
+.mode--server{background:var(--ok-soft);color:var(--ok)}
+.mode--local{background:var(--warn-soft);color:var(--warn)}
+.mode__why,.mode__fix{display:block;margin-top:6px}
+.mode code{background:rgba(0,0,0,.08);padding:1px 6px}
+
+.atabs{display:none}
+
+.admin__grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+.admin__grid > .panel:first-child{padding-right:var(--col-gap)}
+.admin__grid > .panel:last-child{padding-left:var(--col-gap);border-left:1px solid var(--hair);position:sticky;top:72px;max-height:calc(100vh - 90px);overflow-y:auto}
+.panel__head{display:flex;align-items:center;gap:8px;border-top:3px solid var(--rule);padding:10px 0 14px;font-family:var(--head);font-weight:800;font-size:1.35rem}
+.panel__head svg{width:19px;height:19px;color:var(--accent)}
+.admin__form,.admin__form form{display:grid;gap:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field-row--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgroup{padding:16px;border:1px dashed var(--hair);display:grid;gap:12px}
+.fgroup__title{font-weight:700;font-size:.85rem;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.fgroup__title svg{width:15px;height:15px;color:var(--accent)}
+
+.drop{position:relative;display:grid;place-items:center;gap:6px;text-align:center;padding:26px 16px;border:1.5px dashed var(--muted);background:var(--sheet);cursor:pointer}
+.drop:hover,.drop.is-over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop svg{width:28px;height:28px;color:var(--accent)}
+.drop b{font-size:.95rem}
+
+/* ফাইল থেকে ফর্ম পূরণের বাক্স ও পূর্বরূপ */
+.importbox{display:grid;justify-items:center;gap:6px;text-align:center;padding:22px 16px;margin-bottom:18px;
+  border:2px dashed color-mix(in srgb,var(--teal) 55%,transparent);border-radius:var(--r);background:var(--teal-soft);cursor:pointer;
+  transition:border-color .2s,background-color .2s}
+.importbox:hover,.importbox:focus-visible,.importbox.is-over{border-color:var(--teal);background:color-mix(in srgb,var(--teal) 14%,var(--paper))}
+.importbox.is-busy{opacity:.6;pointer-events:none}
+.importbox svg{width:30px;height:30px;color:var(--teal)}
+.importbox b{font-size:1rem;color:var(--ink)}
+.importbox span{font-size:.86rem;color:var(--ink-2);max-width:520px}
+.importbox small{font-size:.78rem;color:var(--muted);max-width:520px;line-height:1.6}
+.importprev{margin:-6px 0 18px;padding:14px 16px;border:1.5px solid var(--teal);border-radius:var(--r);background:var(--sheet)}
+.importprev__head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:.9rem}
+.importprev__head svg{width:18px;height:18px;color:var(--ok)}
+.importprev__row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:2px 12px;padding:8px 0;border-top:1px solid var(--hair);font-size:.9rem}
+.importprev__row span{font-weight:700;color:var(--muted);font-size:.8rem;padding-top:2px}
+.importprev__row b{font-family:var(--head);font-weight:600;overflow-wrap:anywhere}
+.importprev__row em{color:var(--muted)}
+.importprev__row small{grid-column:2;color:var(--warn);font-size:.78rem}
+.importprev__note{font-size:.8rem;color:var(--muted);margin:8px 0 12px}
+.importprev__act{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){.importprev__row{grid-template-columns:1fr}.importprev__row small{grid-column:1}}
+
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:12px;padding:13px;border:1.5px solid var(--hair);cursor:pointer;font-size:.9rem}
+.check:has(input:checked){border-color:var(--ink);background:var(--sheet)}
+.check input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+.check svg{width:14px;height:14px;color:var(--gold);vertical-align:-2px}
+
+.preview{position:relative;border:1px solid var(--hair)}
+.preview img{width:100%;max-height:300px;object-fit:cover}
+.preview__x{position:absolute;top:10px;right:10px;padding:7px 13px;border:0;background:var(--ink);color:var(--paper);font-size:.82rem;font-weight:700}
+
+.rte{border:1.5px solid var(--hair);background:var(--paper)}
+.rte:focus-within{border-color:var(--ink)}
+.rte__bar{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:5px;border-bottom:1px solid var(--hair);background:var(--sheet)}
+.rte__btn{width:36px;height:36px;border:0;background:transparent;display:grid;place-items:center;color:var(--ink-2)}
+.rte__btn:hover{background:var(--ink);color:var(--paper)}
+.rte__btn svg{width:17px;height:17px}
+.rte__sep{width:1px;height:22px;background:var(--hair);margin:0 4px}
+.rte__count{margin-left:auto;font-size:.78rem;color:var(--muted);padding:0 8px}
+.rte__box{position:relative;min-height:260px;padding:16px;outline:none;line-height:1.85;font-family:var(--head);font-size:1.05rem;overflow-wrap:anywhere}
+.rte__box:empty::before,.rte__box.is-empty::before{content:attr(data-placeholder);position:absolute;left:16px;right:16px;top:16px;color:var(--muted);pointer-events:none}
+.rte__box > * + *{margin-top:.8em}
+.rte__box blockquote{margin:0;padding:8px 14px;border-left:3px solid var(--accent);font-style:italic}
+.rte__box a{color:var(--accent);text-decoration:underline}
+.rte__box ul,.rte__box ol{padding-left:1.4em;margin:0}
+.rte__box mark{background:color-mix(in srgb,var(--accent) 28%,var(--paper));color:inherit;padding:0 2px}
+.rte__box h3{font-size:1.2rem;font-weight:800;padding-left:10px;border-left:4px solid var(--accent)}
+
+.admin__actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding-top:18px;border-top:1px solid var(--rule)}
+
+.toast{padding:12px 16px;font-size:.92rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;border-left:4px solid currentColor}
+.toast--ok{background:var(--ok-soft);color:var(--ok)}
+.toast--bad{background:var(--accent-soft);color:var(--accent)}
+.toast a{font-weight:700;text-decoration:underline}
+
+.editing-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--warn-soft);color:var(--warn);font-size:.9rem;border-left:4px solid currentColor}
+.editing-banner button{border:1.5px solid currentColor;background:transparent;color:inherit;padding:5px 14px;font-weight:700;font-size:.85rem}
+
+.mtools{display:grid;gap:10px;margin-bottom:10px}
+.chips{display:flex;border:1.5px solid var(--ink);width:max-content;max-width:100%}
+.chip{border:0;background:transparent;padding:6px 14px;font-size:.84rem;font-weight:700}
+.chip + .chip{border-left:1.5px solid var(--ink)}
+.chip.is-on{background:var(--ink);color:var(--paper)}
+.admin__subhead{font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--accent);margin:18px 0 4px}
+.mrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--hair);align-items:start}
+.mrow__img{width:72px;height:54px;object-fit:cover;background:var(--tint)}
+.mrow__title{font-family:var(--head);font-weight:700;font-size:.98rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mrow__title:hover{color:var(--accent)}
+.mrow .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.75rem;color:var(--muted);margin-top:4px}
+.mrow__actions{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.mrow__actions button{height:30px;padding:0 10px;border:1px solid var(--hair);background:transparent;font-size:.78rem;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.mrow__actions button svg{width:13px;height:13px}
+.mrow__actions button:hover{border-color:var(--ink)}
+.mrow__pub{color:var(--ok)}
+/* ডিলিট — সবসময় লাল লেখা; হোভারে পুরো বোতাম লাল, লেখা সাদা (থিম যা-ই হোক) */
+:root{--danger:#dc2626;--danger-ink:#fff}
+html[data-theme="dark"]{--danger:#f87171;--danger-ink:#1a0505}
+.mrow__actions .mrow__del{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent);transition:background-color .15s,color .15s,border-color .15s}
+.mrow__actions .mrow__del:hover,.mrow__actions .mrow__del:focus-visible{background:var(--danger);border-color:var(--danger);color:var(--danger-ink)}
+.status{font-weight:700;letter-spacing:.06em}
+.status--draft{color:var(--warn)}
+.status--live{color:var(--ok)}
+
+/* ---------- হালকা গোল কোণ — একদম চোখা কোণ চোখে লাগে -------------------- */
+.empty,.locale,.prose__facts,.pass,.drop,.fgroup,.check,.preview,.rte,.sk,
+.st__img{border-radius:0}   /* খবরের ছবি চোখা কোণের */
+.locale::before,.pass::before{border-radius:calc(var(--r) - 4px)}
+.btn,.locale__form select,.flash__ctrl button,.story__tools button,
+.footer__social a,.totop,.preview__x,.editing-banner button,
+.mrow__actions button,.chips,.atabs,.mark,.unlock__stamp,.mainnav a.is-active,
+.field input,.field select,.field textarea,
+input[type="text"],input[type="email"],input[type="password"],input[type="search"],select,textarea{border-radius:var(--r-sm)}
+.chip:first-child,.atabs button:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}
+.chip:last-child,.atabs button:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
+
+/* ---------- থিমের রং — বড় জায়গাগুলোতেও, যাতে থিম বদলালে চোখে পড়ে ---------------
+   হেডার, নেভবার, ছোট হেডার, পাতার পটভূমি, ফুটার, বোতাম, টিকার, স্ক্রলবার —
+   সব --accent থেকে মেশানো রং; থিম এডিটরে রং বাছলে এগুলো একসাথে বদলায়।
+   (বিভাগের নিজস্ব রং — ঢাকা সবুজ ইত্যাদি — আলাদা থাকে।)                     */
+:root{
+  --wash:#ffffff;                                                 /* পাতার পটভূমি — পুরো সাদা, কোনো রঙের আভা নেই */
+  --wash-2:#f3f4f6;                                               /* ছোট বাক্স (সর্বশেষ শিরোনাম ইত্যাদি) — নিরপেক্ষ হালকা ধূসর */
+  --wash-3:#f3f4f6;                                               /* ফুটার — নিরপেক্ষ হালকা ধূসর */
+  --navbg:#1e3a8a;                                                /* নেভবার — গাঢ় নীল */
+  --navink:#fff;
+  --topbar:#ffffff;                                               /* ওপরের বার (তারিখ, নাম, ছোট হেডার) — পুরো সাদা, কোনো আভা নেই */
+}
+/* কম্পিউটারে পুরো সাইট SolaimanLipi; ফোনে (৭৬০px পর্যন্ত) Tiro Bangla */
+@media (min-width:761px){
+  :root{--head:"SolaimanLipi","Tiro Bangla","Nirmala UI",Georgia,serif;--ui:"SolaimanLipi","Tiro Bangla","Nirmala UI",Georgia,serif}
+}
+html[data-theme="dark"]{
+  --wash:color-mix(in srgb,var(--accent) 6%,var(--paper));
+  --wash-2:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --wash-3:color-mix(in srgb,var(--accent) 20%,var(--paper));
+  --navbg:color-mix(in srgb,var(--accent) 34%,var(--paper));      /* অন্ধকারে গাঢ় রং, চোখে লাগে না */
+  --navink:#fff;
+}
+body{background:var(--wash)}
+::selection{background:var(--accent);color:var(--on-accent)}
+.press{border-top:0;background:var(--topbar)}
+.skel-head{border-top:0;background:var(--topbar)}
+.dateline{border-bottom-color:#e5e7eb}
+.nameplate__name{color:var(--ink)}
+.mainnav{background:var(--navbg);border-top:0;border-bottom:0}
+.mainnav::before{display:none}
+.mainnav.mainnav a,.mainnav.mainnav a[data-cat]{color:#fff;opacity:1}   /* বিভাগের নাম পুরো সাদা, কোনো আভা নেই */
+.mainnav.mainnav a:hover,.mainnav.mainnav a.is-active,.mainnav.mainnav a[data-cat]:hover,.mainnav.mainnav a[data-cat].is-active{color:var(--navink);opacity:1}
+.mainnav.mainnav a::after,.mainnav.mainnav a[data-cat]::after{background:var(--navink);height:3px}
+/* এলাকার খবরের ড্রপডাউনের তীরও থিমের রঙে (আগে স্থির সবুজ ছবি ছিল) */
+.locale__form select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
+  background-position:calc(100% - 21px) 52%,calc(100% - 15px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.mini{background:var(--topbar);border-bottom:1px solid #e5e7eb}
+.progress{background:var(--navbg)}
+.flash{background:var(--wash-2);border-bottom:0;border-radius:var(--r);padding:12px 16px;margin-top:14px}
+.flash__label i{background:var(--accent)}
+/* ব্রেকিং নিউজ থাকলে — নামটি রঙিন ফিতায়, বাঁয়ে মোটা দাগ */
+.flash.is-breaking{border-left:4px solid var(--accent)}
+.flash.is-breaking .flash__label .label{padding:4px 10px 3px;background:var(--accent);color:var(--on-accent);letter-spacing:.06em}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn--primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sheethead{border-bottom-color:var(--accent)}
+.footer{border-top:4px solid var(--accent);background:var(--wash-3)}
+.footer__copy{border-top-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.searchbar{background:var(--topbar)}
+/* ☰ মেনু — নেভবারের মতো গাঢ় নীল, সাদা লেখা */
+.menu__panel{background:var(--navbg);color:#fff}
+.menu__top{background:var(--navbg);border-bottom:1px solid rgba(255,255,255,.25)}
+.menu__top b,.menu__top .iconbtn{color:#fff}
+.menu form{border-bottom-color:rgba(255,255,255,.85)}
+.menu form input,.menu form .iconbtn{color:#fff}
+.menu form input::placeholder{color:rgba(255,255,255,.7)}
+.menu .menu__grid a,.menu .menu__grid a[data-cat]{color:#fff;opacity:.92}
+.menu .menu__grid a:hover,.menu .menu__grid a.is-active,
+.menu .menu__grid a[data-cat]:hover,.menu .menu__grid a[data-cat].is-active{color:#fff;opacity:1;background:rgba(255,255,255,.14);border-left-color:#fff}
+/* অ্যাডমিন: ওপরের বার ও পাতার পটভূমিতেও থিমের আভা */
+html body.admin-app,html[data-theme="dark"] body.admin-app{--app-bg:var(--wash)}
+.app__top{background:var(--wash-2);border-bottom:2px solid var(--accent)}
+.app__foot{background:var(--wash-2)}
+
+/* ---------- অ্যাডমিন অ্যাপ — বাঁয়ে গাঢ় সাইডবার, ওপরে বার, ড্যাশবোর্ড কার্ড ------- */
+/* অ্যাডমিনও পুরো সাইটের মতো Tiro Bangla-য় (:root-এর --head/--ui থেকেই আসে) */
+body.admin-app{--app-bg:#f3f6f8;--side:#0f172a;--side-ink:#cbd5e1;background:var(--app-bg);
+  font-family:var(--ui)}
+html[data-theme="dark"] body.admin-app{--app-bg:var(--paper);--side:#0a0c10}
+body.admin-app #siteHeader,body.admin-app #siteFooter,body.admin-app .totop{display:none!important}
+body.admin-app #adminMain{max-width:none;padding:0;margin:0}
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+
+.app__side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;padding:18px 14px;background:var(--side);color:var(--side-ink);overflow-y:auto}
+.app__brand{display:flex;align-items:center;gap:12px;padding:4px 6px 16px;border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+.app__brand .mark{width:42px;height:42px;font-size:1.3rem}
+.app__brand b{display:block;font-family:var(--head);font-size:1.15rem;line-height:1.2}
+.app__brand small{font-size:.74rem;color:var(--side-ink);opacity:.8}
+.app__nav{display:grid;gap:4px}
+.app__nav button,.app__nav a,.app__sidefoot button{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border:0;border-radius:10px;
+  background:transparent;color:var(--side-ink);font-size:.95rem;font-weight:600;text-align:left;transition:background-color .2s,color .2s}
+.app__nav svg,.app__sidefoot svg{width:18px;height:18px;flex:none;opacity:.85}
+.app__nav button:hover,.app__nav a:hover,.app__sidefoot button:hover{background:rgba(255,255,255,.07);color:#fff}
+.app__nav button.is-on{background:color-mix(in srgb,var(--accent) 26%,transparent);color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
+.app__count{margin-left:auto;min-width:24px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12);font-style:normal;font-size:.75rem;text-align:center}
+.app__count:empty{display:none}
+/* সাইডবারের দল — চাপলে খোলে (Settings, News Manage, Photo/Video Gallery) */
+.app__chev{display:grid;margin-left:auto;transition:transform .2s;font-style:normal}
+.app__chev svg{width:15px;height:15px}
+.app__count + .app__chev{margin-left:8px}
+.app__group.is-open > .app__gtoggle{color:#fff}
+.app__group.is-open .app__chev{transform:rotate(90deg)}
+.app__sub{display:none;gap:2px;padding:2px 0 6px}
+.app__group.is-open .app__sub{display:grid}
+.app__sub button,.app__sub a{padding:9px 14px 9px 30px;font-size:.92rem;font-weight:500;gap:10px}
+.app__sub button::before,.app__sub a::before{content:"";flex:none;width:7px;height:7px;border:2px solid #60a5fa;border-radius:50%}
+.app__sub button.is-on::before{background:#60a5fa}
+.app__sub button.is-on{box-shadow:none;background:rgba(255,255,255,.08)}
+.app__sidefoot{margin-top:auto;display:grid;gap:8px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.app__mode{display:inline-flex;align-items:center;gap:8px;padding:0 14px;font-size:.8rem;font-weight:700}
+.app__mode i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.app__mode.is-server{color:#60a5fa}
+.app__mode.is-local{color:#fca5a5}
+
+.app__main{display:flex;flex-direction:column;min-width:0}
+.app__top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;height:64px;padding:0 26px;
+  background:var(--sheet);border-bottom:1px solid var(--hair)}
+.app__burger{display:none}
+.app__title{font-family:var(--head);font-size:1.15rem;font-weight:800}
+.app__actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.app__act{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:1px solid var(--hair);border-radius:8px;
+  background:var(--sheet);color:var(--ink);font-size:.88rem;font-weight:700;transition:border-color .2s,background-color .2s,color .2s}
+.app__act svg{width:16px;height:16px}
+.app__act:hover{border-color:var(--accent);color:var(--accent)}
+.app__act--main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.app__act--main:hover{color:var(--on-accent);filter:brightness(1.08)}
+.app__user{display:inline-flex;align-items:center;gap:8px;padding-left:10px;border-left:1px solid var(--hair);font-size:.88rem;font-weight:700}
+.app__avatar .mark{width:34px;height:34px;font-size:1rem;box-shadow:none;border-radius:50%}
+
+.app__content{flex:1;width:100%;max-width:1400px;padding:26px 28px 40px}
+.app__page{display:none}
+.app[data-page="dash"] .app__page[data-page="dash"],.app[data-page="form"] .app__page[data-page="form"],
+.app[data-page="list"] .app__page[data-page="list"],.app[data-page="cats"] .app__page[data-page="cats"],
+.app[data-page="photos"] .app__page[data-page="photos"],.app[data-page="videos"] .app__page[data-page="videos"]{display:block}
+.app__h1{font-size:clamp(1.6rem,2.4vw,2.1rem);font-weight:800;margin-bottom:18px}
+.app__alert{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px;padding:14px 18px;
+  border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:10px;background:var(--ok-soft);color:var(--ok);font-size:.93rem}
+.app__alert[hidden]{display:none}
+.app__alert button{border:0;background:none;color:inherit;opacity:.7;padding:2px}
+.app__alert button svg{width:16px;height:16px}
+.app .mode{border-radius:10px;border-left-width:4px}
+
+/* ড্যাশবোর্ডের রঙিন কার্ড — নিচে ঢেউ, তার নিচে দ্রুত লিংকের সারি */
+.dcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dcard{position:relative;display:flex;flex-direction:column;min-height:200px;padding:18px 20px 0;border-radius:14px;overflow:hidden;color:#fff;
+  box-shadow:0 10px 24px -12px rgba(15,23,42,.45);transition:transform .2s,box-shadow .2s}
+.dcard:hover{transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(15,23,42,.5)}
+.dcard--a{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.dcard--b{background:linear-gradient(135deg,#22d3ee,#0891b2)}
+.dcard--c{background:linear-gradient(135deg,#60a5fa,#1d4ed8)}
+.dcard--d{background:linear-gradient(135deg,#475569,#0f172a)}
+.dcard--e{background:linear-gradient(135deg,#38bdf8,#1e40af)}
+.dcard--f{background:linear-gradient(135deg,#22d3ee,#334155)}
+.dcard__label{font-size:.82rem;font-weight:800;letter-spacing:.08em;opacity:.9}
+.dcard__num{font-family:var(--head);font-size:2.6rem;font-weight:800;line-height:1.15;margin-top:4px}
+.dcard__sub{font-size:.85rem;opacity:.92}
+.dcard__wave{position:absolute;left:0;right:0;bottom:40px;width:100%;height:70px;fill:#fff;pointer-events:none}
+.dcard__links{position:relative;display:flex;flex-wrap:wrap;align-items:center;margin:auto -20px 0;padding:10px 20px;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(2px)}
+.dcard__links button,.dcard__links a{border:0;background:none;color:inherit;font-size:.86rem;font-weight:700;padding:0}
+.dcard__links > * + *::before{content:"•";margin:0 10px;opacity:.8}
+.dcard__links button:hover,.dcard__links a:hover{text-decoration:underline;text-underline-offset:3px}
+/* ড্যাশবোর্ডের বাক্সের সব লেখা সাইটের ফন্টে (কম্পিউটারে SolaimanLipi, ফোনে Tiro Bangla), সাধারণ মোটা */
+.dcard,.dcard b,.dcard__label,.dcard__num,.dcard__links button,.dcard__links a{font-family:var(--ui);font-weight:400}
+
+.apanel{padding:16px 18px;border:1px solid var(--hair);border-radius:14px;background:var(--sheet)}
+.apanel__head{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-family:var(--head);font-weight:800;font-size:1.05rem}
+.apanel__head > svg{width:18px;height:18px;color:var(--accent)}
+.apanel__head button{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--accent);font-family:var(--ui);font-size:.82rem;font-weight:700}
+.apanel__head button svg{width:14px;height:14px}
+.drow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--hair)}
+.drow:first-child{border-top:0}
+.drow--rank{grid-template-columns:22px 52px minmax(0,1fr) auto}
+.drow--rank::before{content:attr(data-rank);font-family:var(--head);font-weight:800;font-size:1.2rem;color:var(--accent);text-align:center}
+.drow img{width:52px;height:40px;object-fit:cover;border-radius:6px}
+.drow a{display:block;font-family:var(--head);font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drow a:hover{color:var(--accent)}
+.drow__meta{display:block;margin-top:3px;font-size:.76rem;color:var(--muted)}
+.drow__meta .status{font-style:normal;margin-right:8px}
+.drow__btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--hair);border-radius:8px;background:transparent;color:var(--ink-2)}
+.drow__btn:hover{border-color:var(--accent);color:var(--accent)}
+.drow__btn svg{width:15px;height:15px}
+.drow__views{display:inline-flex;align-items:center;gap:5px;font-size:.85rem;color:var(--ink-2)}
+.drow__views svg{width:15px;height:15px}
+.drow__empty{padding:18px 0;color:var(--muted);font-size:.9rem}
+
+/* বিভাগসমূহের তালিকা */
+.ctable__row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:center;padding:12px 4px;border-top:1px solid var(--hair);font-size:.92rem}
+.ctable__row:first-child{border-top:0}
+.ctable__row--head{font-size:.74rem;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+.ctable__row b{font-family:var(--head)}
+.ctable__dot{display:inline-block;width:12px;height:12px;margin-right:10px;border-radius:3px;background:var(--c,var(--accent));vertical-align:-1px}
+.ctable__row a{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:700;font-size:.85rem}
+.ctable__row a svg{width:14px;height:14px}
+
+/* অ্যাডমিন গ্যালারি — ফর্ম, বাছাই করা ছবি, অ্যালবাম/ভিডিও কার্ড */
+.gform{display:grid;gap:16px;max-width:980px;margin-bottom:24px}
+.gform .admin__actions{border-top:0;padding-top:0;justify-content:flex-start}
+.gpicked{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gpicked:empty{display:none}
+.gpicked__item{position:relative;width:84px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--hair)}
+.gpicked__item img{width:100%;height:100%;object-fit:cover}
+.gpicked__item button{position:absolute;top:3px;right:3px;width:22px;height:22px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff}
+.gpicked__item button svg{width:12px;height:12px}
+#gvCheck.is-ok{color:var(--ok);font-weight:700}
+#gvCheck.is-bad{color:var(--warn);font-weight:700}
+.gvprev img{width:240px;max-width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.gcard{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:var(--sheet)}
+.gcard__img{position:relative;display:block;aspect-ratio:16/10;background:var(--tint)}
+.gcard__img img{width:100%;height:100%;object-fit:cover}
+.gcard__play{position:absolute;inset:0;margin:auto;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff}
+.gcard__play svg{width:20px;height:20px;margin-left:3px}
+.gcard__body{padding:10px 12px;display:grid;gap:3px}
+.gcard__body b{font-family:var(--head);line-height:1.35}
+.gcard__body span{font-size:.78rem;color:var(--muted)}
+.gcard__act{display:flex;margin-top:auto;border-top:1px solid var(--hair)}
+.gcard__act a,.gcard__act button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px;border:0;background:transparent;font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.gcard__act > * + *{border-left:1px solid var(--hair)}
+.gcard__act svg{width:14px;height:14px}
+.gcard__act a:hover{color:var(--accent)}
+.gcard__act .gcard__del{color:var(--danger);transition:background-color .15s,color .15s}
+.gcard__act .gcard__del:hover,.gcard__act .gcard__del:focus-visible{background:var(--danger);color:var(--danger-ink)}
+
+/* সাইটের নিজস্ব পপআপ — "সত্যিই ডিলিট করবেন?" */
+.adlg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(8,10,14,.55);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:adlgIn .16s ease-out}
+.adlg.is-out{opacity:0;transition:opacity .15s}
+.adlg__box{width:min(420px,100%);padding:24px 22px 20px;border-radius:16px;background:var(--sheet);color:var(--ink);text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);animation:adlgPop .18s ease-out}
+.adlg__icon{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.adlg__icon svg{width:24px;height:24px}
+.adlg__box.is-danger .adlg__icon{background:color-mix(in srgb,var(--danger) 14%,var(--sheet));color:var(--danger)}
+.adlg__box h3{font-size:1.2rem;font-weight:800}
+.adlg__box p{margin-top:8px;color:var(--ink-2);font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}
+.adlg__act{display:flex;gap:10px;margin-top:20px}
+.adlg__btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 12px;white-space:nowrap;border:1.5px solid var(--hair);border-radius:10px;
+  background:transparent;color:var(--ink);font-weight:700;font-size:.95rem;transition:background-color .15s,border-color .15s,filter .15s}
+.adlg__btn:hover{border-color:var(--ink)}
+.adlg__btn svg{width:16px;height:16px}
+.adlg__btn--ok{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.adlg__btn--ok:hover{border-color:var(--accent);filter:brightness(1.08)}
+.adlg__box.is-danger .adlg__btn--ok{background:var(--danger);border-color:var(--danger);color:var(--danger-ink)}
+@keyframes adlgIn{from{opacity:0}}
+@keyframes adlgPop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){.adlg,.adlg__box{animation:none}}
+
+/* ফর্ম ও তালিকার পাতা — কার্ডের মতো সাদা বাক্সে */
+.app .app__page.panel{padding:4px 24px 24px;border:1px solid var(--hair);border-radius:14px;background:var(--sheet);max-width:980px}
+.app .app__page.panel .panel__head{border-top:0;padding-top:14px;font-size:1.25rem}
+
+.app__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 28px;border-top:1px solid var(--hair);background:var(--sheet);font-size:.8rem;color:var(--muted)}
+.app__foot b{color:var(--ink)}
+.app__scrim{display:none}
+
+/* ---------- পোস্ট ফর্ম — বাঁয়ে লেখা, ডানে ছবি/ড্রপডাউন/বোতাম ------------------ */
+.pform{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:22px;align-items:start}
+.pform__main,.pform__side{display:grid;gap:18px;align-content:start;padding:22px}
+.pform__h{font-size:1.5rem;font-weight:800}
+.pform__side .field-row--3{gap:10px}
+.pform__side .field-row--3 select{padding-left:10px;padding-right:26px;font-size:.9rem;background-position:right 8px center}
+.pform .importbox{margin:0}
+.pchecks{display:grid;gap:2px;border-top:1px solid var(--hair);padding-top:12px}
+.pcheck{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px;font-weight:700;font-size:.95rem;cursor:pointer}
+.pcheck input{width:19px;height:19px;accent-color:var(--accent)}
+.pchecks__hint{line-height:1.6}
+/* Is Lead? টিক দিলে — প্রচ্ছদে কত নম্বরে বসবে */
+.leadpos{display:grid;gap:8px;margin:0 0 6px;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:6px;background:var(--accent-soft)}
+.leadpos[hidden]{display:none}
+.leadpos__label{font-size:.82rem;font-weight:800}
+.stepper{display:inline-flex;width:max-content;border:1px solid var(--hair);border-radius:6px;overflow:hidden;background:var(--paper)}
+.stepper button{width:42px;height:42px;border:0;background:var(--sheet);color:var(--ink);font-size:1.3rem;font-weight:700}
+.stepper button:hover{background:var(--accent);color:var(--on-accent)}
+.stepper input{width:64px;height:42px;border:0;border-left:1px solid var(--hair);border-right:1px solid var(--hair);background:var(--paper);color:var(--ink);
+  text-align:center;font-size:1.15rem;font-weight:800}
+.stepper input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.leadpos__hint{font-size:.82rem;line-height:1.5;color:var(--ink-2)}
+.pchecks__hint a{color:var(--accent);text-decoration:underline}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.pbtn{height:50px;border:0;border-radius:4px;font-size:1.08rem;font-weight:600;transition:filter .15s,background-color .15s}
+.pbtn:hover{filter:brightness(.96)}
+.pbtn:disabled{opacity:.6;cursor:wait}
+.pbtn--create{background:#dbeafe;color:#1d4ed8}
+.pbtn--draft{background:#dc4c46;color:#fff}
+html[data-theme="dark"] .pbtn--create{background:#1e3a8a;color:#bfdbfe}
+.sharepv{border:1px solid var(--hair);background:var(--tint)}
+.sharepv img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover}
+
+/* ---------- এডিটর (TinyMCE-এর মতো) -------------------------------------- */
+.ed{display:flex;flex-direction:column;border:1px solid #c5c5c5;background:var(--paper)}
+html[data-theme="dark"] .ed{border-color:var(--hair)}
+.ed__menubar,.ed__tools{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 6px;border-bottom:1px solid var(--hair);background:var(--sheet)}
+.ed__mbtn{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 10px;border:0;border-radius:3px;background:none;color:var(--ink-2);font-size:.95rem}
+.ed__mbtn::after,.ed__fmt::after,.ed__caret::after{content:"";border:4px solid transparent;border-top-color:currentColor;margin-top:4px;opacity:.6}
+.ed__btn{display:grid;place-items:center;width:32px;height:34px;border:0;border-radius:3px;background:none;color:var(--ink-2)}
+.ed__btn svg{width:18px;height:18px}
+.ed__mbtn:hover,.ed__btn:hover,.ed__dd.is-open > [data-dd]{background:var(--tint);color:var(--ink)}
+.ed__btn.is-on{background:var(--accent-soft);color:var(--accent)}
+.ed__sep{width:1px;height:24px;margin:0 4px;background:var(--hair)}
+.ed__dd{position:relative}
+.ed__split{display:inline-flex}
+.ed__split .ed__btn:first-child{width:30px;position:relative}
+.ed__caret{width:16px}
+.ed__caret::after{margin:4px 0 0}
+.ed__A{font-weight:800;font-size:1.05rem;line-height:1;margin-top:-4px}
+.ed__A--bg{padding:0 3px;border:1px solid currentColor;border-radius:2px;font-size:.85rem}
+.ed__bar{position:absolute;left:6px;right:6px;bottom:6px;height:4px}
+.ed__fmt{display:inline-flex;width:auto;min-width:104px;justify-content:space-between;gap:6px;padding:0 8px;font-size:.92rem}
+.ed__drop{display:none;position:absolute;top:calc(100% + 2px);left:0;z-index:40;min-width:230px;max-height:70vh;overflow-y:auto;padding:6px 0;
+  background:var(--sheet);border:1px solid var(--hair);border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.ed__dd.is-open > .ed__drop{display:block}
+.ed__drop > button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 14px;border:0;background:none;color:var(--ink);font-size:.92rem;text-align:left}
+.ed__drop > button:hover{background:var(--tint)}
+.ed__drop > button svg,.ed__noicon{width:16px;height:16px;flex:none;color:var(--ink-2)}
+.ed__drop kbd{margin-left:auto;font-family:inherit;font-size:.76rem;color:var(--muted)}
+.ed__drop hr{border:0;border-top:1px solid var(--hair);margin:5px 0}
+.ed__fmtitem--h2{font-size:1.3rem!important;font-weight:800}
+.ed__fmtitem--h3{font-size:1.15rem!important;font-weight:800}
+.ed__fmtitem--h4{font-weight:800}
+.ed__fmtitem--blockquote{font-style:italic}
+.ed__fmtitem--pre{letter-spacing:.04em}
+.ed__pal{min-width:0;display:none;grid-template-columns:repeat(5,26px);gap:5px;padding:9px}
+.ed__dd.is-open > .ed__pal{display:grid}
+.ed__pal > button{width:26px;height:26px;padding:0;border:1px solid rgba(0,0,0,.18);border-radius:2px}
+.ed__pal > button:hover{transform:scale(1.12);background:inherit}
+.ed__pal > .ed__nocolor{grid-column:1/-1;width:auto;height:auto;padding:6px 4px;border:0;background:none!important;font-size:.84rem;color:var(--ink-2);justify-content:center}
+.ed .rte__box{min-height:380px;max-height:70vh;overflow-y:auto}
+.ed__source{width:100%;min-height:380px;padding:14px;border:0;background:var(--paper);color:var(--ink);font-family:inherit;font-size:14px;line-height:1.7;resize:vertical}
+.ed__source:focus{outline:none}
+.ed__status{display:flex;justify-content:space-between;gap:12px;padding:5px 10px;border-top:1px solid var(--hair);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ed.is-source .ed__tools > *:not(.ed__sep){opacity:.4;pointer-events:none}
+.ed.is-full{position:fixed;inset:0;z-index:150}
+.ed.is-full .rte__box,.ed.is-full .ed__source{flex:1;max-height:none}
+.ed--blocks .rte__box > *{outline:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:2px}
+.rte__box h2{font-size:1.45rem;font-weight:800;line-height:1.35}
+.rte__box h4{font-size:1.08rem;font-weight:800}
+.rte__box img{display:block;max-width:100%;height:auto}
+.rte__box iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.rte__box table{width:100%;border-collapse:collapse}
+.rte__box td,.rte__box th{min-width:40px;padding:6px 8px;border:1px solid var(--hair);vertical-align:top}
+.rte__box th{background:var(--tint)}
+.rte__box hr{border:0;border-top:1px solid var(--hair)}
+.rte__box pre,.rte__box code{background:var(--tint);font-family:inherit;font-size:.88em}
+.rte__box pre{padding:10px 12px;white-space:pre-wrap}
+
+/* ---------- সব খবর — টেবিল ----------------------------------------------- */
+.plist{padding:0;overflow:hidden}
+.plist__head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:22px 26px;border-bottom:1px solid var(--hair)}
+.plist__title{display:inline-flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:600}
+.plist__title svg{width:24px;height:24px;color:#ea580c}
+.pgroup{display:flex}
+.pgroup input,.pgroup select{height:52px;min-width:210px;padding:0 14px;border:1px solid var(--hair);border-radius:4px 0 0 4px;background:var(--paper);color:var(--ink);font-size:1rem}
+.pgroup select{min-width:190px;appearance:auto}
+.pgroup .pgroup__status{min-width:120px;border-radius:0;border-left:0}
+.pgroup input:focus,.pgroup select:focus{outline:none;border-color:var(--accent)}
+.pgroup button{height:52px;padding:0 20px;border:0;border-radius:0 4px 4px 0;font-size:1rem}
+.pgroup--green button{background:#dbeafe;color:#1d4ed8}
+.pgroup--blue button{background:#dbeafe;color:#2563eb}
+html[data-theme="dark"] .pgroup--green button{background:#1e3a8a;color:#bfdbfe}
+html[data-theme="dark"] .pgroup--blue button{background:#1e3a8a;color:#bfdbfe}
+.pgroup button:hover{filter:brightness(.95)}
+.pcreate{margin-left:auto;display:inline-flex;align-items:center;gap:6px;height:52px;padding:0 20px;border:0;border-radius:4px;background:#2f6fb0;color:#fff;font-size:1.05rem}
+.pcreate svg{width:18px;height:18px}
+.pcreate:hover{background:#245a92}
+.plist__count{padding:22px 30px 12px;font-size:.98rem}
+.plist__count:empty{display:none}
+.ptable-wrap{overflow-x:auto;padding:0 30px}
+.ptable{width:100%;min-width:1040px;border-collapse:collapse;font-size:.97rem}
+.ptable th{padding:11px 9px;background:#1d4f86;color:#fff;font-weight:500;text-align:center;border:1px solid #2a5f99;white-space:nowrap}
+.ptable th:nth-child(2){text-align:left}
+.ptable td{padding:12px 9px;border:1px solid var(--hair);text-align:center;vertical-align:top;line-height:1.5;white-space:nowrap}
+.ptable tbody tr:hover td{background:var(--tint)}
+.ptable__id{width:80px}
+.ptable td.ptable__h{text-align:left;max-width:460px}
+.ptable__h a{display:block;max-width:min(380px,24vw);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#1d6fb8}
+html[data-theme="dark"] .ptable__h a{color:#7cb7ef}
+.ptable__h a:hover{text-decoration:underline}
+.ptable td small{display:block}
+.ptags{display:flex;gap:5px;margin-top:5px}
+.ptag{padding:1px 8px;border-radius:3px;background:var(--accent-soft);color:var(--accent);font-style:normal;font-size:.72rem;font-weight:800}
+.ptag--draft{background:#fef3c7;color:#b45309}
+.ptag--ex{background:var(--accent);color:var(--on-accent)}
+.ptag--brk{background:#cffafe;color:#0e7490}
+.ptag--trash{background:#fee2e2;color:#b91c1c}
+.prm{display:block;margin-top:5px;max-width:min(380px,24vw);overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:.82rem}
+.ptable__act{white-space:nowrap}
+.pact{display:inline-grid;place-items:center;width:36px;height:36px;margin:0 2px;border:0;border-radius:50%;vertical-align:middle;transition:filter .15s,transform .15s}
+.pact svg{width:17px;height:17px}
+.pact:hover{filter:brightness(.93);transform:translateY(-1px)}
+.pact:disabled{opacity:.5}
+.pact--view{background:#dbeafe;color:#1d4ed8}
+.pact--edit{background:#dbeafe;color:#2563eb}
+.pact--copy{background:#fef3c7;color:#f59e0b}
+.pact--pub{background:#cffafe;color:#0891b2}
+.pact--del{background:#fee2e2;color:#ef4444}
+.pact--del:hover{background:var(--danger);color:var(--danger-ink);filter:none}
+.ptable__empty{padding:34px 12px!important;color:var(--muted)}
+.pager{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;padding:18px 30px 24px}
+.pager:empty{padding:12px}
+.pager button{min-width:38px;height:38px;padding:0 12px;border:1px solid var(--hair);border-radius:4px;background:var(--sheet);color:var(--ink);font-size:.92rem}
+.pager button:hover:not(:disabled){border-color:#1d4f86}
+.pager button:disabled{opacity:.45;cursor:default}
+.pager .is-on{background:#1d4f86;border-color:#1d4f86;color:#fff}
+.pager__gap{padding:0 4px;color:var(--muted)}
+
+/* পপআপের বাড়তি ধরন — ঘর পূরণ (Link/Image/Table…) আর বড় পূর্বরূপ */
+.adlg__box--form{text-align:left;display:grid;gap:14px;width:min(460px,100%)}
+.adlg__box--form h3{margin-bottom:2px}
+.adlg__box--form .adlg__act{margin-top:4px}
+.adlg__check{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;cursor:pointer}
+.adlg__check input{width:18px;height:18px;accent-color:var(--accent)}
+.adlg__err{color:var(--danger);font-size:.86rem;font-weight:600}
+.adlg__err:empty{display:none}
+.adlg__note{font-size:.84rem;color:var(--muted)}
+.adlg__box--wide{width:min(860px,100%);max-height:90vh;display:flex;flex-direction:column;padding:0;text-align:left;overflow:hidden}
+.adlg__bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--hair)}
+.adlg__x{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;background:var(--tint);color:var(--ink)}
+.adlg__x svg{width:16px;height:16px}
+.adlg__scroll{overflow-y:auto;padding:22px 26px 30px}
+.adlg__scroll .story__title{font-size:1.8rem;margin-bottom:18px}
+
+/* কোণের ছোট বার্তা — "Link copied" */
+.anote{position:fixed;right:22px;bottom:22px;z-index:220;padding:12px 18px;border-radius:8px;background:#0f172a;color:#fff;font-weight:700;font-size:.92rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);animation:adlgPop .18s ease-out;transition:opacity .3s,transform .3s}
+.anote.is-out{opacity:0;transform:translateY(8px)}
+
+@media (max-width:1180px){
+  .pform{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .pform__main,.pform__side{padding:16px}
+  .plist__head{padding:16px}
+  .pgroup{width:100%}
+  .pgroup input,.pgroup select{min-width:0;flex:1}
+  .pcreate{margin-left:0;width:100%;justify-content:center}
+  .plist__count,.ptable-wrap,.pager{padding-left:16px;padding-right:16px}
+  .ed__mbtn{padding:0 7px}
+  .ed__drop{max-width:calc(100vw - 48px)}
+}
+
+@media (max-width:1180px){
+  .dcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .app__side{position:fixed;left:0;top:0;bottom:0;z-index:90;width:270px;transform:translateX(-100%);transition:transform .25s ease}
+  .app.side-open .app__side{transform:none;box-shadow:12px 0 30px rgba(0,0,0,.3)}
+  .app.side-open .app__scrim{display:block;position:fixed;inset:0;z-index:85;background:rgba(0,0,0,.45)}
+  .app__burger{display:grid}
+  .app__top{padding:0 12px;gap:8px}
+  .app__act span,.app__user span:last-child{display:none}
+  .app__act{padding:0 10px}
+  .app__content{padding:18px 14px 30px}
+  .app .app__page.panel{padding:4px 14px 18px}
+}
+@media (max-width:560px){
+  .dcards{grid-template-columns:1fr}
+  .app__user{display:none}
+  .ctable__row{grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,.8fr))}
+  .ctable__row > :last-child{display:none}
+}
+
+/* ---------- বিভাগের রং — প্রতিটি বিভাগের নিজস্ব হালকা, চোখে পড়ার মতো রং ------
+   যেখানে data-cat="..." আছে সেখানে তিনটি রং:
+     --c       উজ্জ্বল রং — দাগ, পট্টি, বড় সংখ্যা
+     --c-soft  হালকা প্যাস্টেল — ট্যাগ ও পাতার মাথার পটভূমি
+     --c-ink   গাঢ় রং — হালকা পটভূমির ওপর লেখা (সহজে পড়া যায়)
+   রং বদলাতে শুধু এই তালিকা বদলান। লাল, বাদামি, কমলা, বেগুনি, গোলাপি নেই।   */
+[data-cat]{--c:var(--accent);--c-soft:var(--accent-soft);--c-ink:var(--accent)}                 /* নতুন বিভাগ যোগ করলে রং না দিলে থিমের রং */
+[data-cat="bangladesh"]{--c:#2563eb;--c-soft:#dbeafe;--c-ink:#1e40af}     /* বাংলাদেশ — সবুজ */
+[data-cat="politics"]{--c:#2563eb;--c-soft:#dbeafe;--c-ink:#1d4ed8}       /* রাজনীতি — নীল */
+[data-cat="economy"]{--c:#0891b2;--c-soft:#cffafe;--c-ink:#0e7490}        /* অর্থনীতি — টিল */
+[data-cat="world"]{--c:#0284c7;--c-soft:#e0f2fe;--c-ink:#0369a1}          /* বিশ্ব — আকাশি */
+[data-cat="sports"]{--c:#0284c7;--c-soft:#e0f2fe;--c-ink:#075985}         /* খেলা — কচি সবুজ */
+[data-cat="entertainment"]{--c:#0891b2;--c-soft:#cffafe;--c-ink:#0e7490}  /* বিনোদন — সায়ান */
+[data-cat="crime"]{--c:#475569;--c-soft:#e2e8f0;--c-ink:#1e293b}          /* অপরাধ — স্লেট */
+[data-cat="opinion"]{--c:#1d4ed8;--c-soft:#dbeafe;--c-ink:#1e40af}        /* মতামত — পান্না */
+[data-cat="capital"]{--c:#1d4ed8;--c-soft:#dbeafe;--c-ink:#1e40af}        /* রাজধানী — গাঢ় নীল */
+[data-cat="lifestyle"]{--c:#0ea5e9;--c-soft:#e0f2fe;--c-ink:#0369a1}      /* লাইফস্টাইল — হালকা নীল */
+[data-cat="education"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}
+[data-cat="health"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}
+[data-cat="technology"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1d4ed8}
+[data-cat="religion"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}
+[data-cat="probash"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}
+[data-cat="exclusive"]{--c:var(--accent);--c-soft:var(--accent);--c-ink:var(--on-accent)}       /* এক্সক্লুসিভ — থিমের রঙে ভরা ট্যাগ, সাদা লেখা (সোনালি নয়) */
+[data-cat="investigation"]{--c:#0f172a;--c-soft:#0f172a;--c-ink:#ffffff}   /* অনুসন্ধান — কালো ট্যাগ, সাদা লেখা */
+[data-cat="dhaka"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}           /* ঢাকা — সবুজ */
+[data-cat="chattogram"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1d4ed8}      /* চট্টগ্রাম — নীল */
+[data-cat="rajshahi"]{--c:#0ea5e9;--c-soft:#e0f2fe;--c-ink:#075985}        /* রাজশাহী — কচি সবুজ */
+[data-cat="khulna"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}          /* খুলনা — টিল */
+[data-cat="barishal"]{--c:#06b6d4;--c-soft:#cffafe;--c-ink:#0e7490}        /* বরিশাল — সায়ান */
+[data-cat="sylhet"]{--c:#3b82f6;--c-soft:#dbeafe;--c-ink:#1e40af}          /* সিলেট — পান্না সবুজ */
+[data-cat="rangpur"]{--c:#0ea5e9;--c-soft:#e0f2fe;--c-ink:#0369a1}         /* রংপুর — আকাশি */
+[data-cat="mymensingh"]{--c:#64748b;--c-soft:#e2e8f0;--c-ink:#1e293b}      /* ময়মনসিংহ — স্লেট */
+/* অন্ধকার থিম: রং একটু উজ্জ্বল; পটভূমি রঙের হালকা আভা, লেখা উজ্জ্বল রঙে */
+html[data-theme="dark"] [data-cat]{--c-soft:color-mix(in srgb,var(--c) 20%,var(--paper));--c-ink:var(--c)}
+html[data-theme="dark"] [data-cat="dhaka"]{--c:#60a5fa}
+html[data-theme="dark"] [data-cat="chattogram"]{--c:#60a5fa}
+html[data-theme="dark"] [data-cat="rajshahi"]{--c:#38bdf8}
+html[data-theme="dark"] [data-cat="khulna"]{--c:#22d3ee}
+html[data-theme="dark"] [data-cat="barishal"]{--c:#22d3ee}
+html[data-theme="dark"] [data-cat="sylhet"]{--c:#60a5fa}
+html[data-theme="dark"] [data-cat="rangpur"]{--c:#38bdf8}
+html[data-theme="dark"] [data-cat="mymensingh"]{--c:#94a3b8}
+html[data-theme="dark"] [data-cat="investigation"]{--c:#f1f5f9;--c-soft:#f1f5f9;--c-ink:#0f172a}
+html[data-theme="dark"] [data-cat="exclusive"]{--c:var(--accent);--c-soft:var(--accent);--c-ink:var(--on-accent)}
+
+/* লেবেল ও ব্রেডক্রাম্ব */
+.label[data-cat],.crumbs a[data-cat]{color:var(--c-ink)}
+.crumbs a[data-cat="investigation"],.label[data-cat="investigation"],.crumbs a[data-cat="exclusive"],.label[data-cat="exclusive"]{color:var(--c)}
+/* খবরের ওপরের বিভাগ-লেবেল: হালকা রঙিন ট্যাগ, গাঢ় লেখা */
+.st__kick .label[data-cat],.story__kick .label[data-cat]{
+  background:var(--c-soft);color:var(--c-ink);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);
+  padding:3px 10px 2px;border-radius:5px;letter-spacing:.06em;transition:background-color .2s}
+.st__kick .label[data-cat]:hover,.story__kick .label[data-cat]:hover{background:color-mix(in srgb,var(--c) 30%,var(--paper))}
+.st__kick .label[data-cat="investigation"]:hover,.story__kick .label[data-cat="investigation"]:hover,.st__kick .label[data-cat="exclusive"]:hover,.story__kick .label[data-cat="exclusive"]:hover{background:var(--c-soft);filter:brightness(1.25)}
+/* প্রচ্ছদের বিভাগ-অংশের ১, ২, ৩ সংখ্যাও সেই বিভাগের রঙে */
+.section[data-cat] .numbered .st::before{color:var(--c)}
+/* নেভবার: হোভার/চালু বিভাগের লেখা ও নিচের দাগ বিভাগের রঙে */
+.mainnav a[data-cat]::after{background:var(--c);height:3px}
+.mainnav a[data-cat]:hover,.mainnav a[data-cat].is-active{color:var(--c-ink)}
+.mainnav a[data-cat="investigation"]:hover,.mainnav a[data-cat="investigation"].is-active,.mainnav a[data-cat="exclusive"]:hover,.mainnav a[data-cat="exclusive"].is-active{color:var(--c)}
+/* মোবাইল মেনু: বাঁ পাশের দাগ ও হালকা রঙিন পটভূমি */
+.menu__grid a[data-cat]:hover,.menu__grid a[data-cat].is-active{
+  color:var(--c-ink);border-left-color:var(--c);background:var(--c-soft)}
+.menu__grid a[data-cat="investigation"]:hover,.menu__grid a[data-cat="investigation"].is-active,.menu__grid a[data-cat="exclusive"]:hover,.menu__grid a[data-cat="exclusive"].is-active{color:var(--c-ink)}
+/* ফুটারের বিভাগের লিংক */
+.footer__nav a[data-cat]:hover{color:var(--c-ink)}
+.footer__nav a[data-cat="investigation"]:hover,.footer__nav a[data-cat="exclusive"]:hover{color:var(--c)}
+/* প্রচ্ছদের বিভাগভিত্তিক অংশের শিরোনাম — হালকা রঙিন পট্টির ওপর */
+.section[data-cat] > .desk{background:none;padding:10px 12px 8px;border-radius:0 0 var(--r-sm) var(--r-sm)}
+.section[data-cat="investigation"] > .desk,.section[data-cat="exclusive"] > .desk{background:none}
+.section[data-cat] > .desk::before{background:var(--c);width:140px}
+.section[data-cat] > .desk h2{color:var(--c-ink)}
+.section[data-cat="investigation"] > .desk h2,.section[data-cat="exclusive"] > .desk h2{color:var(--c)}
+.section[data-cat] > .desk .desk__more:hover{color:var(--c-ink)}
+/* বিভাগের পাতার মাথা: ওপরে উজ্জ্বল পট্টি, হালকা রঙিন পটভূমি */
+.sheethead[data-cat]{border-top:6px solid var(--c);border-radius:var(--r) var(--r) 0 0;margin-top:18px;
+  background:var(--paper)}
+.sheethead[data-cat] h1,.sheethead[data-cat] .label{color:var(--c-ink)}
+.sheethead[data-cat="investigation"],.sheethead[data-cat="exclusive"]{background:var(--paper)}
+.sheethead[data-cat="investigation"] h1,.sheethead[data-cat="investigation"] .label,.sheethead[data-cat="exclusive"] h1,.sheethead[data-cat="exclusive"] .label{color:var(--c)}
+/* "সাম্প্রতিক খবর" — সংখ্যা খবরের বিভাগের রঙে */
+.rl li[data-cat] .rl__num{color:var(--c)}
+.rl li[data-cat] .rl__item:hover .rl__title{color:var(--c-ink)}
+.rl li[data-cat="investigation"] .rl__item:hover .rl__title,.rl li[data-cat="exclusive"] .rl__item:hover .rl__title{color:var(--c)}
+
+
+/* থিম বদলালে (ডিফল্ট ছাড়া অন্য রং) সব বিভাগই সেই থিমের রঙে — ডিফল্টে নিজস্ব রং */
+html[data-accent] [data-cat]{--c:var(--accent);--c-soft:var(--accent-soft);--c-ink:var(--accent)}
+html[data-accent] [data-cat="exclusive"],html[data-accent] [data-cat="investigation"]{--c-soft:var(--accent);--c-ink:var(--on-accent)}
+
+/* ---------- 11. RESPONSIVE ------------------------------------------- */
+@media (max-width:1180px){
+
+  .front{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+  .front__latest{grid-column:1/-1;order:3;border-left:0!important;padding:0!important;margin-top:34px}
+  .front__latest .brs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 var(--col-gap)}
+  .front__latest .br{border-top:1px solid var(--hair);padding-top:12px}
+  .front__latest .br:first-child{padding-top:12px;border-top:1px solid var(--hair)}
+  .front__lead{padding-left:0!important}
+  .front__lead + *{border-left:1px solid var(--hair)}
+  /* প্রচ্ছদে ডানের তালিকা এই মাপেও পাশে থাকে */
+  .front__more{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}
+  .front__more .front__latest{grid-column:auto;order:0;padding:0 0 0 var(--col-gap)!important;margin-top:0;border-left:1px solid var(--hair)!important}
+}
+
+@media (max-width:980px){
+  :root{--col-gap:20px}
+  .cols{--n:2!important;row-gap:30px}
+  .cols > *:nth-child(odd)::before{display:none}   /* দুই কলামে: প্রতি সারির প্রথমটির আগে দাগ নেই */
+  .ix{grid-template-columns:90px minmax(0,1fr) 140px}
+  .admin__grid{grid-template-columns:1fr}
+  .admin__grid > .panel:first-child{padding-right:0}
+  .admin__grid > .panel:last-child{padding-left:0;border-left:0;position:static;max-height:none;margin-top:34px}
+  /* ছোট পর্দায় খবরগুলো আগে, "সর্বশেষ" তালিকা তার নিচে */
+  .front__more{grid-template-columns:1fr}
+  .hero{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov--lead{grid-column:1/-1;grid-row:auto;aspect-ratio:16/9;min-height:0}
+  .front__more .front__latest{order:2;padding:0!important;margin-top:34px;border-left:0!important}
+  .front__more .front__grid{padding:0;border-left:0}
+}
+
+@media (max-width:760px){
+  :root{--col-gap:16px}
+  body{font-size:15.5px}
+  .wrap{padding:0 16px}
+
+  .press{padding-top:0}
+  .dateline{grid-template-columns:1fr auto;padding:8px 0;font-size:.74rem}
+  .dateline__right .iconbtn{display:none}
+  .nameplate{flex-direction:row;justify-content:space-between;padding:12px 0;gap:8px}
+  .nameplate__brand{gap:10px;flex:1;justify-content:flex-start}
+  .nameplate .mark{width:36px;height:36px;font-size:1.15rem}
+  .nameplate__name{font-size:clamp(1.05rem,5.4vw,1.4rem);line-height:1.2;text-align:left}
+  .nameplate__tools{display:none}   /* ফোনে ☰ ও সার্চ নীল বারে, নামের সারিতে নয় */
+  .mainnav__in{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-top:2px;padding-bottom:2px}
+  .mainnav__in::-webkit-scrollbar{display:none}
+  .mainnav a{flex:none;font-size:.95rem;padding:8px 12px}
+  .mainnav a:first-child{padding-left:0}
+  .mainnav a:first-child::after{left:0}
+  /* ফোনে নীল বারে বিভাগের লিংক নয় — ☰ (সব বিভাগ) আর সার্চ; লিংকগুলো ☰ মেনুতে */
+  .mainnav__in{display:none}
+  .mainnav__mobile{display:flex}
+  .mainnav__dd{flex:none}
+  .mainnav__drop{display:none}
+  .mini__in{height:54px}
+  .mini__name{font-size:1.05rem}
+  .searchbar input{font-size:1.15rem}
+
+  .flash{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+  .flash__label{grid-column:1/-1}
+  .flash__view{font-size:.98rem}
+
+  .front,.front--cat{grid-template-columns:1fr;margin-top:18px}
+  .front > *{padding:0!important;border-left:0!important}
+  .front__side{margin-top:26px;padding-top:20px!important;border-top:3px solid var(--rule)!important}
+  .front__latest .brs{grid-template-columns:1fr}
+  .front__latest .br:first-child{border-top:0}
+  .front__latest .br:nth-child(n+5){display:none}
+  .front__grid{grid-template-columns:1fr;gap:28px}
+  .st--xl .st__h{font-size:1.75rem}
+  /* ফোনে ছোট কার্ডগুলোও পুরো চওড়া — নইলে শিরোনামের কালো অংশে ছবি ঢেকে যেত */
+  /* ফোনে প্রথম সারি: ১টি বড় (ছবির ওপর শিরোনাম) + নিচে ৬টি ছোট, দুই কলামে (২×৩)।
+     ছোটগুলোর শিরোনাম ছবির নিচে — ছোট ছবির ওপরে লিখলে ছবি ঢেকে যেত */
+  .hero{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .hero > .ov:nth-child(n+6){display:block}
+  .ov--lead .ov__text{padding:56px 14px 12px}
+  .ov--lead .ov__h{font-size:1.08rem;-webkit-line-clamp:3}
+  .hero .ov:not(.ov--lead){background:none;overflow:visible}
+  .hero .ov:not(.ov--lead) img{aspect-ratio:3/2}
+  .hero .ov:not(.ov--lead) .ov__text{position:static;padding:8px 0 0;background:none}
+  .hero .ov:not(.ov--lead) .ov__h{color:var(--ink);text-shadow:none;font-size:1.02rem;line-height:1.4;-webkit-line-clamp:3}
+  .hero .ov:not(.ov--lead) .ov__link:hover img{transform:none}
+  /* নিচের অংশের প্রথম দুটি খবর ফোনে ওপরের ২×৩-এ আছে — এখানে আর নয় */
+  .front__more .front__grid > :nth-child(-n+2){display:none}
+  /* তার নিচের বাকি খবরও ফোনে ছোট — দুই কলামে, ছবির নিচে শিরোনাম */
+  .front__more .front__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .front__more .front__grid .st__kick,.front__more .front__grid .st__meta{display:none}
+  .front__more .front__grid .st__h{font-size:.95rem;line-height:1.4}
+
+  .topics{margin-top:26px}
+  .section{margin-top:42px}
+  .desk{margin-bottom:16px}
+
+  .cols{--n:1!important;row-gap:0}
+  .cols > *{padding:18px 0!important;border-top:1px solid var(--hair)}
+  .cols > *::before{display:none}
+  .cols > *:first-child{border-top:0;padding-top:0!important}
+  .cols--media > * .st__img{display:none}
+  .cols--media > *:first-child .st__img{display:block}
+  /* খবরের পাতার নিচের অংশে ফোনেও প্রতিটি খবরের ছবি থাকে */
+  .cols--grid > * .st__img{display:block}
+  .cols--grid > *{padding:18px 0!important;border-top:1px solid var(--hair)}
+  .cols--grid > *:first-child{padding-top:0!important;border-top:0}
+  /* প্রচ্ছদের প্রতিটি বিভাগের অংশ: ১টি বড় খবর, নিচে ৬টি ছোট (২×৩), সবগুলোতে ছবি */
+  .cols--desk{--n:2!important;column-gap:12px;row-gap:18px}
+  .cols--desk > *{padding:0!important;border-top:0}
+  .cols--desk > *:first-child{grid-column:1/-1}
+  .cols--desk > *:nth-child(n+5){display:flex}
+  .cols--desk > * .st__img{display:block}
+  .cols--desk > *:not(:first-child) .st__kick,.cols--desk > *:not(:first-child) .st__meta{display:none}
+  .cols--desk > *:not(:first-child) .st__h{font-size:.95rem;line-height:1.4}
+  .lay-a{grid-template-columns:1fr}
+  .lay-a > *:first-child{padding:0}
+  .lay-a > *:last-child{padding:18px 0 0;border-left:0;border-top:1px solid var(--hair);margin-top:18px}
+  .ft{grid-template-columns:1fr;gap:12px}
+
+  .locale{padding:24px 20px;margin-top:42px}
+  .locale__form{grid-template-columns:1fr}
+
+  .vband{margin-top:48px;padding:30px 0 34px}
+  .vband .cols > *{border-top-color:#2c313a}
+  .vband .cols--media > * .st__img{display:block}
+
+  .ix{grid-template-columns:minmax(0,1fr) 96px;gap:14px;padding:16px 0}
+  .ix__when{grid-column:1;order:2;display:none}
+  .ix .st__h{font-size:1.06rem}
+  .ix .st__dek{display:none}
+  .ix .st__img{aspect-ratio:1/1}
+
+  .sheethead{padding:22px 0 18px}
+
+  .story{padding-top:20px}
+  .story__by{gap:4px 12px;font-size:.8rem}
+  .story__fig{margin-top:6px}
+  .sharebar{margin-top:16px}
+  .story__fig figcaption{margin:10px 0 0}
+  .story__body{margin-top:26px;--lh:1.9}
+
+  .footer{margin-top:56px;padding-top:30px}
+  .footer__copy{justify-content:center;text-align:center}
+  .totop{right:14px;bottom:14px;padding:0 12px}
+  .totop span{display:none}
+
+  .atabs{display:flex;border:1.5px solid var(--ink);margin-bottom:18px;position:sticky;top:56px;z-index:30;background:var(--paper)}
+  .atabs button{flex:1;height:42px;border:0;background:transparent;font-weight:700;font-size:.9rem}
+  .atabs button + button{border-left:1.5px solid var(--ink)}
+  .atabs button.is-on{background:var(--ink);color:var(--paper)}
+  .admin__grid[data-tab="form"] > .panel:last-child{display:none}
+  .admin__grid[data-tab="list"] > .panel:first-child{display:none}
+  .admin__grid > .panel:last-child{margin-top:0}
+  .field-row,.field-row--3,.checks{grid-template-columns:1fr}
+  .admin__actions .btn{flex:1}
+  .stat{padding:10px 6px}
+  .stat b{font-size:1.6rem}
+  .gate{padding:30px 0}
+  .pass__body{padding:24px 20px 26px}
+}
+
+/* ---------- ফোনে খবরের নিচে: "সর্বশেষ | জনপ্রিয়" ট্যাব, তারপর "এই বিভাগের অন্যান্য খবর" ----------
+   কম্পিউটারে আগের মতোই (সর্বশেষ ৪টি, জনপ্রিয় ১টি); ট্যাব শুধু ফোনে। */
+.mtabs{display:none}
+@media (max-width:760px){
+  .mtabs{display:block;margin-top:44px}
+  #moreWrap,#popularWrap{display:none!important}
+  .mtabs__bar{display:grid;grid-template-columns:1fr 1fr}
+  .mtabs__bar button{height:44px;border:0;background:#e5e7eb;color:var(--ink);font-family:var(--head);font-size:1.12rem;font-weight:600}
+  .mtabs__bar button.is-on{background:#111;color:#fff}
+  .mtabs__list{max-height:460px;overflow-y:auto;margin-top:12px;padding-right:6px;overscroll-behavior:contain}
+  .mt{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--hair)}
+  .mt:first-child{padding-top:4px}
+  .mt__img{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--tint)}
+  .mt__img img{width:100%;height:100%;object-fit:cover}
+  .mt__h{font-family:var(--head);font-size:1.02rem;line-height:1.55}
+  .mt:hover .mt__h{color:var(--accent)}
+  /* এই বিভাগের অন্যান্য খবর — কালো পট্টিতে সাদা নাম, নিচে দুই কলামে ছবিসহ */
+  #relatedWrap{margin-top:44px}
+  #relatedWrap .desk{margin-bottom:12px;padding:9px 12px;border-top:2px solid var(--accent);background:#111}
+  #relatedWrap .desk::before{display:none}
+  #relatedWrap .desk h2{color:#fff;font-size:1.25rem;font-weight:600}
+  #related{--n:2!important;column-gap:12px;row-gap:18px}
+  #related > *{padding:0!important;border-top:0}
+  #related .st__kick,#related .st__meta{display:none}
+  #related .st__h{font-size:.98rem;line-height:1.45}
+}
+
+/* ---------- খবরের নিচের অংশে ছোট ছবি ---------------------------------------
+   কম্পিউটারে "এই বিভাগের অন্যান্য খবর" ও "সর্বশেষ খবর" — এক সারিতে ৬টি ছোট কার্ড;
+   "জনপ্রিয় খবর"-এর ছবি সরু। ফোনে ট্যাবের ছবি ছোট, বিভাগের খবর তিন কলামে। */
+.after .cols--grid{column-gap:18px}
+.after .cols--grid .st__h{font-size:.95rem;line-height:1.45}
+.after .ft{grid-template-columns:260px minmax(0,1fr)}
+@media (max-width:760px){
+  .after .ft{grid-template-columns:1fr}
+  .mt{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:12px 0}
+  .mt__h{font-size:.98rem}
+  #related{--n:3!important;column-gap:10px;row-gap:16px}
+  #related .st__h{font-size:.85rem;line-height:1.4}
+}
+
+/* ---------- সার্চ — আইকনের ঠিক বাঁ পাশে, ডান থেকে বাঁয়ে বেরিয়ে আসা ঘর (ফোন ও কম্পিউটারে একই) ----
+   অবস্থান (top/left) ও চওড়া (--sw) main.js বসায়। ঘরের চারপাশে বর্ডার, "Search" লেখাটি Arial-এ। */
+.searchbar{position:absolute;z-index:80;display:flex;justify-content:flex-end;width:0;height:40px;overflow:hidden;
+  visibility:hidden;border:0;background:transparent;transition:width .3s ease,visibility 0s linear .3s}
+.searchbar.is-open{width:var(--sw,280px);visibility:visible;transition:width .3s ease}
+.searchbar .wrap{flex:none;width:var(--sw,280px);max-width:none;margin:0;padding:0}
+.searchbar form{display:flex;align-items:stretch;gap:0;height:40px;padding:0;transform:none}
+.searchbar input{flex:1;min-width:0;height:40px;margin:0;border:1.5px solid #cbd5e1;border-right:0;border-radius:var(--r-sm) 0 0 var(--r-sm);
+  background:#fff;padding:0 12px;font-family:var(--head);font-size:1rem;color:var(--ink);transition:border-color .2s}
+.searchbar input:focus{border-color:var(--accent)}
+.searchbar .btn{min-height:0;height:40px;padding:0 12px;border-radius:0 var(--r-sm) var(--r-sm) 0}
+.searchbar .btn span{display:none}
+input[type="search"]::placeholder{font-family:Arial,Helvetica,sans-serif}
+/* ☰ মেনুর সার্চ ঘরেও নিচের দাগের বদলে চারপাশে বর্ডার */
+.menu form{border:1.5px solid rgba(255,255,255,.75);border-radius:var(--r-sm);padding:0 2px 0 12px}
+/* ফোনে: ঘর একটু ছোট, ভেতরের সার্চ বোতাম নেই — কিবোর্ডের সার্চ বোতামেই খোঁজা হয় */
+@media (max-width:760px){
+  .searchbar,.searchbar form,.searchbar input{height:34px}
+  .searchbar .btn{display:none}
+  .searchbar input{border-right:1.5px solid #cbd5e1;border-radius:var(--r-sm);padding:0 10px}
+  .searchbar input:focus{border-color:var(--accent)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+
+/* ---------- লেখার ভেতরের "আরও পড়ুন" কার্ড (খবরের লিংক থেকে) ----------------
+   ওপরে ছোট ধূসর "আরও পড়ুন", নিচে হালকা বর্ডারের বাক্স: বাঁয়ে মোটা শিরোনাম ও তারিখ,
+   ডানে ছোট ছবি। */
+.story__text .rmcard{display:block;margin:1.6em 0;text-align:left}
+.rmcard__label{display:block;margin-bottom:8px;font-size:1rem;font-weight:700;color:#4b5563}
+.story__text a.rmcard__box{display:flex;align-items:center;gap:20px;padding:18px 20px;border:1px solid #d1d5db;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .2s}
+.story__text a.rmcard__box:hover{border-color:var(--accent)}
+.story__text a.rmcard__box+a.rmcard__box{margin-top:10px}
+.rmcard__txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
+.rmcard__h{font-size:1.3rem;font-weight:700;line-height:1.5;color:var(--ink)}
+.rmcard__box:hover .rmcard__h{color:var(--accent)}
+.rmcard__date{font-size:.95rem;color:#6b7280}
+.story__text img.rmcard__img{flex:none;width:100px;height:66px;margin:0;object-fit:cover;border-radius:0}
+@media (max-width:760px){
+  .story__text a.rmcard__box{gap:12px;padding:12px}
+  .rmcard__h{font-size:1.05rem}
+  .rmcard__txt{gap:6px}
+  .rmcard__date{font-size:.85rem}
+  .story__text img.rmcard__img{width:90px;height:60px}
+}
+/* ---------- উপশিরোনাম --------------------------------------------------------
+   তালিকায়: "উপশিরোনাম / শিরোনাম" — উপশিরোনাম হালকা নীল। ছবির ওপরের কালো ঢালে আরও হালকা নীল।
+   খবরের পাতায়: শিরোনামের ঠিক ওপরে ছোট করে, হালকা নীল। */
+.kick{color:#8a0303}              /* তালিকায় উপশিরোনাম সবসময় গাঢ় রক্ত-লাল */
+.kick__sep{color:#9ca3af;font-weight:400}
+/* ছবির ওপরের লেখাতেও উপশিরোনামের লেখাই রঙিন (পটভূমি নয়): সবসময় গাঢ় রক্ত-লাল */
+/* ছবির ওপরের শিরোনাম: সাদা পট্টি নয় — ছবি পুরো দেখা যায়, শুধু নিচের দিকে কালো ঢাল
+   (ওপরে স্বচ্ছ, নিচে গাঢ়); শিরোনাম সাদা। উপশিরোনাম রক্ত-লাল, কালোয় যাতে না মেশে তাই
+   একটু উজ্জ্বল লাল ও নিচে হালকা কালো ছায়া (সাদা আভা নয়)। */
+.ov__text{padding:70px 16px 14px;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.6) 45%,rgba(0,0,0,0) 100%);-webkit-backdrop-filter:none;backdrop-filter:none;border-top:0}
+.ov--lead .ov__text{padding:150px 22px 20px}
+.ov__link{color:#fff}
+.ov__h{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.ov__h .kick{color:#ff2a2a;background:none;padding:0;text-shadow:none;-webkit-font-smoothing:antialiased}   /* ছায়া নেই — ফোনে ঝাপসা দেখাত */
+.ov__h .kick__sep{color:rgba(255,255,255,.65)}
+@media (max-width:760px){
+  .ov--lead .ov__text{padding:60px 14px 12px}
+  /* ফোনে ছোট খবরের শিরোনাম ছবির নিচে সাদা পটে — সেখানে তালিকার মতোই গাঢ় রক্ত-লাল, ছায়া/পট্টি ছাড়া */
+  /* ফোনে বাদামি না দেখায় — গাঢ় ক্রিমসন লাল */
+  .kick{color:#b0102b}
+  .hero .ov:not(.ov--lead) .ov__h .kick{color:#b0102b;background:none;padding:0;text-shadow:none}
+  .hero .ov:not(.ov--lead) .ov__h .kick__sep{color:#9ca3af}
+}
+.story__head .story__sub{order:0;margin:14px 0 0;font-family:var(--head);font-style:normal;font-weight:700;font-size:clamp(1.3rem,2.2vw,1.5rem);line-height:1.4;color:#1e3a8a}   /* আগের চেয়ে ~৫px বড়, গাঢ় নীল */
+.story__head .story__sub + .story__title{margin-top:4px}
+/* ---------- লেখার ভেতরের ছবির শিরোনাম (figure / figcaption) -------------------
+   খবরের পাতায় শিরোনাম ছবির একদম নিচে, ছোট ধূসর লেখায়। */
+.story__text figure{margin:1.4em 0}
+.story__text figure img{display:block;width:100%;max-width:100%;height:auto;margin:0}
+.story__text figcaption{margin-top:2px;font-size:.9rem;line-height:1.4;color:var(--ink);text-align:left}
+/* অ্যাডমিনের এডিটরে একই রকম দেখায় */
+.rte__box figure{margin:12px 0}
+.rte__box figure img{display:block;max-width:100%;height:auto}
+.rte__box figcaption{margin-top:2px;font-size:.88rem;line-height:1.4;color:var(--ink)}
+.rte__box img{cursor:pointer}
+/* ছবির নিচে ভেসে থাকা "Image title" ঘর */
+.capbar{position:fixed;z-index:60;display:flex;gap:6px;padding:6px;background:#fff;border:1.5px solid var(--accent);border-radius:var(--r-sm);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.capbar[hidden]{display:none}
+.capbar input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid #cbd5e1;border-radius:var(--r-sm);font:inherit;font-size:.95rem}
+.capbar input:focus{outline:none;border-color:var(--accent)}
+.capbar .btn{min-height:0;height:36px;padding:0 16px}
+/* ---------- বাংলা ⇄ English সুইচ — 🌐 বাং | EN (এখনকার সাইটের ভাষা নীলে ভরাট) ----------
+   ওপরের তারিখের সারির ডানে; চাপলে অন্য ভাষার সাইটে যায়। */
+.langsw{display:inline-flex;align-items:center;gap:2px;height:32px;padding:3px 3px 3px 9px;border:1px solid #d1d5db;border-radius:999px;
+  background:#fff;color:#475569;cursor:pointer;text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.06);transition:border-color .2s,box-shadow .2s}
+.langsw:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(29,78,216,.18)}
+.langsw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.langsw svg{width:15px;height:15px;margin-right:4px;flex:none;color:var(--accent)}
+.langsw__opt{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:100%;padding:0 9px;border-radius:999px;
+  font-size:.8rem;font-weight:700;line-height:1;color:#64748b;transition:background .2s,color .2s}
+.langsw__opt:first-of-type{font-family:"Tiro Bangla","SolaimanLipi","Nirmala UI",serif}
+.langsw__opt:last-of-type{font-family:Arial,Helvetica,sans-serif;letter-spacing:.03em}
+.langsw__opt.is-on{background:var(--accent);color:#fff;box-shadow:0 1px 3px rgba(29,78,216,.35)}
+.langsw:hover .langsw__opt:not(.is-on){color:var(--accent)}
+@media (max-width:760px){
+  .langsw{height:28px;padding:2px}
+  .langsw svg{display:none}   /* ফোনে জায়গা বাঁচাতে গ্লোব আইকন বাদ */
+  .langsw__opt{min-width:30px;padding:0 7px;font-size:.74rem}
+  /* বোতামের জায়গা — ফোনে তারিখের ছোট ক্যালেন্ডার আইকন বাদ, তারিখ এক লাইনে */
+  .dateline__date > svg{display:none}
+  .dateline__today{white-space:nowrap}
+}
+/* ---------- ইংরেজি সাইট (html data-lang="en") ----------------------------------
+   - HTML-এর data-l="bn" অংশ ইংরেজি সাইটে, data-l="en" অংশ বাংলা সাইটে লুকানো
+   - ফন্ট: শিরোনাম ও লেখা Noto Serif (ইংরেজির জন্য); নকশা একই */
+html:not([data-lang="en"]) [data-l="en"],html[data-lang="en"] [data-l="bn"]{display:none!important}
+html[data-lang="en"]{--head:"Noto Serif",Georgia,"Times New Roman",serif;--ui:"Noto Serif",Georgia,"Times New Roman",serif}
+html[data-lang="en"] .story__text{line-height:1.8}
+/* ইংরেজি শব্দ লম্বা — মেনু এক সারিতে রাখতে একটু ছোট লেখা ও কম ফাঁক */
+@media (min-width:761px){ html[data-lang="en"] .mainnav a{font-size:.94rem;padding-inline:7px} }
+html[data-lang="en"] .langsw__opt:first-of-type{font-family:"Tiro Bangla","Nirmala UI","Vrinda",serif}
+/* একটাই বোতাম "Bangla" / "English" (বাংলা আপাতত একটি পাতা) */
+/* বাইরের ফ্রেম নেই — শুধু একটি নীল বোতাম, কোণ ৩px */
+html .langsw.langsw--one{height:auto;padding:0;border:0;border-radius:3px;background:none;box-shadow:none}
+html .langsw.langsw--one svg{display:none}
+html .langsw.langsw--one .langsw__opt{height:auto;min-width:0;padding:9px 18px;border-radius:3px;font-family:Arial,Helvetica,sans-serif;
+  font-size:.95rem;letter-spacing:.03em;box-shadow:none}
+html .langsw.langsw--one .langsw__opt--bn{font-family:"Tiro Bangla","SolaimanLipi","Nirmala UI","Vrinda","Noto Sans Bengali",serif;
+  font-size:1.05rem;letter-spacing:0}
+html .langsw.langsw--one:hover .langsw__opt{filter:brightness(1.12)}
+@media (max-width:760px){ html .langsw.langsw--one .langsw__opt{padding:7px 14px;font-size:.85rem} }
+/* /bangla পাতা — ইংরেজি সাইটেও বাংলা ফন্টে */
+.bnpage{max-width:680px;margin:8px auto 64px;padding:36px 32px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;text-align:center;
+  font-family:"Tiro Bangla","SolaimanLipi","Nirmala UI",serif}
+.bnpage h1{font-family:inherit;font-size:2.1rem;line-height:1.35;margin:10px 0 14px}
+.bnpage .label{font-family:inherit}
+.bnpage p{font-size:1.1rem;line-height:1.9;color:#334155;margin:0 0 12px}
+.bnpage .bnpage__lead{font-size:1.3rem;color:#0f172a}
+.bnpage__btn{display:inline-block;margin-top:14px;padding:11px 22px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;
+  font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:.95rem}
+.bnpage__btn:hover{filter:brightness(1.1)}
+@media (max-width:760px){ .bnpage{padding:26px 18px} .bnpage h1{font-size:1.6rem} }
+@media print{
+  .dateline,.mainnav,.mini,.flash,.sharebar,.footer,.totop,.after,.story__tools,.searchbar,.readmore,.story__tags{display:none!important}
+  body{background:#fff;color:#000}
+}
