@@ -419,14 +419,14 @@ function buildHeader(active) {
 
   <header class="press">
     <div class="wrap nameplate">
-      <div class="nameplate__brand">
-        <a href="${HOME}">${logo}</a>
+      <div class="nameplate__left">
+        <button class="iconbtn js-menu" type="button" aria-label="${T("সব বিভাগ", "All sections")}">${ICON.menu}</button>
         <span class="dateline js-today">${bnToday()}</span>
       </div>
+      <a class="nameplate__brand" href="${HOME}">${logo}</a>
       <div class="nameplate__tools">
         ${langSwitch()}
         <button class="iconbtn js-search-toggle" type="button" aria-label="${T("খুঁজুন", "Search")}">${ICON.search}</button>
-        <button class="iconbtn js-menu" type="button" aria-label="${T("সব বিভাগ", "All sections")}">${ICON.menu}</button>
       </div>
     </div>
     <nav class="mainnav" aria-label="${T("বিভাগ", "Sections")}">

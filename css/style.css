@@ -111,14 +111,14 @@ body.no-scroll{overflow:hidden}
 @keyframes sk{from{opacity:.55}to{opacity:1}}
 
 /* ---------- 3. MASTHEAD ---------------------------------------------- */
-.skel-head{padding:18px 0 16px;border-top:4px solid var(--accent);border-bottom:3px double var(--rule)}
-.skel-head .wrap{max-width:1800px}
+.skel-head{background:var(--topbar);border-bottom:1px solid var(--hair)}
+.skel-head .wrap{display:grid;place-items:center;max-width:1800px;padding-block:12px}
 
 .site-logo{
   display:block;max-width:100%;height:auto;aspect-ratio:8 / 3;
   object-fit:cover;object-position:top;filter:invert(1);
 }
-.skel-head .site-logo,.nameplate .site-logo{width:clamp(9rem,39vw,15rem)}
+.skel-head .site-logo,.nameplate .site-logo{width:clamp(10rem,16vw,12rem)}
 
 /* নামের প্রথম অক্ষর দিয়ে বানানো চিহ্ন (লোগোর জায়গায়) */
 .mark{
@@ -132,12 +132,10 @@ body.no-scroll{overflow:hidden}
 
 /* Masthead and category links remain separate rows on every screen. */
 .nameplate,.mainnav__in{max-width:1800px}
-.nameplate{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
-.nameplate__brand{display:grid;justify-items:start;gap:4px;min-width:0}
-.nameplate__brand a{max-width:100%}
-.nameplate__tools{display:flex;align-items:center;gap:8px;flex:none}
-.nameplate__tools .iconbtn{width:44px;height:44px}
-.nameplate__tools .js-menu svg{width:28px;height:28px}
+.nameplate{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding-block:12px}
+.nameplate__left,.nameplate__tools{display:flex;align-items:center;gap:8px;min-width:0}
+.nameplate__tools{justify-self:end}
+.nameplate .iconbtn{width:44px;height:44px;flex:none}
 
 .mainnav{background:var(--sheet);border-block:1px solid var(--hair);box-shadow:0 3px 6px rgba(15,23,42,.12)}
 .mainnav__in{
@@ -820,7 +818,6 @@ html[data-theme="dark"]{
 }
 body{background:var(--wash)}
 ::selection{background:var(--accent);color:var(--on-accent)}
-.skel-head{border-top:0;background:var(--topbar)}
 /* এলাকার খবরের ড্রপডাউনের তীরও থিমের রঙে (আগে স্থির সবুজ ছবি ছিল) */
 .locale__form select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
   background-position:calc(100% - 21px) 52%,calc(100% - 15px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
@@ -1363,9 +1360,9 @@ html[data-accent] [data-cat="exclusive"],html[data-accent] [data-cat="investigat
   body{font-size:15.5px}
   .wrap{padding:0 16px}
 
-  .nameplate{padding-top:12px;padding-bottom:12px;gap:8px}
-  .nameplate__tools{gap:0}
-  .dateline{font-size:.74rem}
+  .nameplate,.skel-head .wrap{min-height:54px;padding-block:0}
+  .skel-head .site-logo,.nameplate .site-logo{width:6rem}
+  .nameplate .dateline{display:none}
   .mini__in{height:54px}
   .searchbar input{font-size:1.15rem}
 
