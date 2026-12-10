@@ -380,7 +380,7 @@ const ICON = {
 
 ICON.chevL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
 
-/* ---------- হেডার: ডেটলাইন, নামফলক, দুই রেখার নেভ ---------------------- */
+/* ---------- হেডার: নামফলক ও বিভাগের সারি ------------------------------- */
 
 /* লোগোর বদলে নামের প্রথম অক্ষর দিয়ে বানানো চিহ্ন (যুক্তাক্ষর/কার ঠিক রেখে) */
 const brandMark = () => {
@@ -391,9 +391,7 @@ const brandMark = () => {
 
 const isHomePage = active => active === null && /\/(index\.html)?$/.test(location.pathname);
 
-/* ওপরের মেনু (data.js-এর MENU ক্রমে) — দলের পাশে ▾, মাউস রাখলে/ফোকাসে ভেতরের বিভাগ খোলে।
-   চলতি পাতার বিভাগ ভেতরে থাকলে দলটিও রঙিন (is-active)। ফোনে দলে চাপলে দলের পাতা খোলে,
-   ভেতরের বিভাগগুলো পাশের ☰ মেনুতে থাকে। */
+/* বিভাগগুলো MENU-এর ক্রমে থাকে; দলের ভেতরের বিভাগগুলো ☰ মেনুতে থাকে। */
 function menuItems(active, forDrawer) {
   const on = slug => slug === active || (isGroup(slug) && groupOf(active) === slug);
   const a = (href, name, slug, cls = "") => {
@@ -402,13 +400,9 @@ function menuItems(active, forDrawer) {
   };
   return MENU.map(m => {
     if (typeof m === "object") return a(m.href, m.name, "");
-    if (isGroup(m)) {
-      const kids = catsInGroup(m).map(c => a(topicLink(c.slug), c.name, c.slug, forDrawer ? "menu__sub" : "")).join("");
-      return forDrawer
-        ? a(topicLink(m), catName(m), m) + kids
-        : `<div class="mainnav__dd">${a(topicLink(m), `${catName(m)}<i class="mainnav__caret" aria-hidden="true"></i>`, m, "mainnav__parent")}<div class="mainnav__drop">${kids}</div></div>`;
-    }
-    return a(topicLink(m), catName(m), m);
+    const section = a(topicLink(m), catName(m), m);
+    if (!forDrawer || !isGroup(m)) return section;
+    return section + catsInGroup(m).map(c => a(topicLink(c.slug), c.name, c.slug, "menu__sub")).join("");
   }).join("");
 }
 
@@ -430,32 +424,23 @@ function buildHeader(active) {
   </div>
 
   <header class="press">
-    <div class="wrap">
-      <div class="dateline">
-        <span class="dateline__date">${ICON.cal}<span class="dateline__today js-today">${todayLine()}</span></span>
-        <span class="dateline__right">
-          ${langSwitch()}
-          <button class="iconbtn js-search-toggle" type="button" aria-label="${T("খুঁজুন", "Search")}">${ICON.search}</button>
-          <button class="iconbtn js-menu" type="button" aria-label="${T("সব বিভাগ", "All sections")}">${ICON.menu}</button>
-        </span>
-      </div>
-      <div class="nameplate">
-        <button class="iconbtn nameplate__tools js-menu" type="button" aria-label="${T("মেনু", "Menu")}">${ICON.menu}</button>
-        <a class="nameplate__brand" href="${HOME}">
-          ${brandMark()}
+    <div class="wrap nameplate">
+      <a class="nameplate__brand" href="${HOME}" aria-label="${SITE.name}">
+        ${brandMark()}
+        <span>
           <span class="nameplate__name notranslate" translate="no">${SITE.name}</span>
-        </a>
-        <button class="iconbtn nameplate__tools js-search-toggle" type="button" aria-label="${T("খুঁজুন", "Search")}">${ICON.search}</button>
+          <span class="dateline dateline__today js-today">${todayLine()}</span>
+        </span>
+      </a>
+      <div class="nameplate__tools">
+        ${langSwitch()}
+        <button class="iconbtn js-search-toggle" type="button" aria-label="${T("খুঁজুন", "Search")}">${ICON.search}</button>
+        <button class="iconbtn js-menu" type="button" aria-label="${T("সব বিভাগ", "All sections")}">${ICON.menu}</button>
       </div>
     </div>
     <nav class="mainnav" aria-label="${T("বিভাগ", "Sections")}">
       <div class="wrap mainnav__in" id="navLinks">
         ${navLinks}
-      </div>
-      <!-- ফোনে: নীল বারে শুধু ☰ (সব বিভাগ) আর সার্চ — বিভাগের লিংকগুলো ☰ মেনুর ভেতরে -->
-      <div class="wrap mainnav__mobile">
-        <button class="mainnav__btn js-menu" type="button" aria-label="${T("সব বিভাগ", "All sections")}">${ICON.menu}<span>${T("সব বিভাগ", "All sections")}</span></button>
-        <button class="mainnav__btn js-search-toggle" type="button" aria-label="${T("খুঁজুন", "Search")}">${ICON.search}</button>
       </div>
     </nav>
     <div class="searchbar" id="searchbar">
@@ -751,10 +736,7 @@ function initNav() {
   const visibleToggle = () => $$(".press .js-search-toggle").find(t => t.getClientRects().length);
   const place = btn => {
     const r = btn.getBoundingClientRect();
-    /* ফোনের নীল বারে ঘরটি "☰ সব বিভাগ" বোতাম ঢাকে না — বোতামের ডান পাশ থেকে আইকন পর্যন্ত */
-    const menuBtn = btn.closest(".mainnav__mobile")?.querySelector(".js-menu");
-    const minLeft = menuBtn ? menuBtn.getBoundingClientRect().right + 10 : 8;
-    const w = Math.max(110, Math.min(320, r.left - 6 - minLeft));   /* আইকনের বাঁয়ে যতটা জায়গা আছে */
+    const w = Math.max(110, Math.min(320, r.left - 14));   /* আইকনের বাঁয়ে যতটা জায়গা আছে */
     const h = matchMedia("(max-width:760px)").matches ? 34 : 40;
     bar.style.setProperty("--sw", `${w}px`);
     bar.style.top = `${r.top + scrollY + (r.height - h) / 2}px`;

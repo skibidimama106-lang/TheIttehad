@@ -124,60 +124,33 @@ body.no-scroll{overflow:hidden}
 .mini__name .mark{width:32px;height:32px;font-size:1.05rem}
 .footer__name .mark{width:44px;height:44px;font-size:1.4rem}
 
-.press{padding-top:14px;border-top:4px solid var(--accent)}
-.dateline{
-  display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;
-  font-size:.8rem;color:var(--muted);padding-bottom:12px;border-bottom:1px solid var(--hair);
-}
-.dateline__date{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.press{border-top:2px solid var(--rule);background:var(--topbar)}
+.dateline{font-size:.82rem;color:var(--muted)}
 .dateline__today{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
 .dateline__bn::before{content:"·";margin-right:8px}
-.dateline__date svg{width:14px;height:14px}
-.dateline__right{display:flex;justify-content:flex-end;align-items:center;gap:6px}
-.dateline .iconbtn{width:36px;height:36px}
-.dateline .iconbtn svg{width:19px;height:19px}
 
-/* লোগো ও নাম বাঁ কোণে, এক সারিতে — কম জায়গা নেয় */
-.nameplate{display:flex;align-items:center;padding:16px 0 14px;gap:12px}
-.nameplate__brand{display:flex;align-items:center;gap:14px;min-width:0}
-.nameplate .mark{width:46px;height:46px;font-size:1.5rem}
-.nameplate__name{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.1;letter-spacing:-.01em}
-.nameplate__tools{display:none}
-/* ফোনের নীল বার (☰ সব বিভাগ + সার্চ) — বড় পর্দায় লুকানো */
-.mainnav__mobile{display:none;align-items:center;justify-content:space-between;height:48px}
-.mainnav__btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 4px;border:0;background:none;color:var(--navink);font-weight:700;font-size:1rem}
-.mainnav__btn svg{width:22px;height:22px}
+/* Masthead and category links remain separate rows on every screen. */
+.nameplate,.mainnav__in{max-width:1800px}
+.nameplate{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px}
+.nameplate__brand{display:flex;align-items:center;gap:12px;color:var(--ink);min-width:0}
+.nameplate .mark{width:52px;height:52px;font-size:1.65rem}
+.nameplate__name{display:block;font-family:var(--head);font-size:clamp(1.65rem,4vw,2.75rem);font-weight:800;line-height:1.1}
+.nameplate__tools{display:flex;align-items:center;gap:8px;flex:none}
+.nameplate__tools .iconbtn{width:44px;height:44px}
+.nameplate__tools .js-menu svg{width:28px;height:28px}
 
-.mainnav{border-top:3px solid var(--rule);border-bottom:1px solid var(--rule);position:relative}
-.mainnav::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1px solid var(--rule)}
-/* লিংকগুলো পুরো প্রস্থ জুড়ে সমান ফাঁকে ছড়ানো; মাঝে খাড়া দাগ নেই */
-.mainnav__in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding-top:6px;padding-bottom:6px}
-.mainnav a{
-  position:relative;padding:8px 10px;font-family:var(--head);font-weight:600;font-size:1.05rem;color:var(--ink-2);
-  transition:color .2s;
+.mainnav{background:var(--sheet);border-block:1px solid var(--hair);box-shadow:0 3px 6px rgba(15,23,42,.12)}
+.mainnav__in{
+  position:relative;display:flex;flex-wrap:nowrap;justify-content:space-between;gap:clamp(12px,1.5vw,24px);
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;
 }
-/* হোভারে নিচে রঙিন দাগ — মাঝখান থেকে দুই দিকে খুলে যায় */
-.mainnav a::after{
-  content:"";position:absolute;left:10px;right:10px;bottom:3px;height:2px;border-radius:2px;
-  background:var(--accent);transform:scaleX(0);transition:transform .25s ease;
+.mainnav__in > a{
+  position:relative;flex:none;display:flex;align-items:center;min-height:48px;white-space:nowrap;
+  font-family:var(--head);font-size:clamp(1rem,1.6vw,1.2rem);font-weight:600;color:var(--ink);
 }
-.mainnav a:hover{color:var(--accent)}
-.mainnav a:hover::after,.mainnav a.is-active::after{transform:scaleX(1)}
-.mainnav a.is-active{color:var(--accent)}
-/* মেনুর দল (সারাদেশ ▾, অন্যান্য ▾) — মাউস রাখলে বা কিবোর্ডে ফোকাসে নিচে বিভাগের তালিকা */
-.mainnav__dd{position:relative;display:flex}
-.mainnav__caret{display:inline-block;margin-left:6px;border:5px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:3px;transition:transform .2s}
-.mainnav__dd:hover .mainnav__caret,.mainnav__dd:focus-within .mainnav__caret{transform:rotate(180deg)}
-.mainnav__drop{position:absolute;top:100%;left:0;z-index:70;min-width:190px;padding:6px 0;background:var(--sheet);
-  border:1px solid var(--hair);border-top:3px solid var(--navbg);box-shadow:0 14px 30px rgba(0,0,0,.16);
-  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s}
-.mainnav__dd:last-child .mainnav__drop{left:auto;right:0}
-.mainnav__dd:hover .mainnav__drop,.mainnav__dd:focus-within .mainnav__drop{opacity:1;visibility:visible;transform:none}
-.mainnav.mainnav .mainnav__drop a,.mainnav.mainnav .mainnav__drop a[data-cat]{display:block;padding:9px 16px;font-size:1rem;color:var(--ink-2);opacity:1;white-space:nowrap}
-.mainnav.mainnav .mainnav__drop a::after{display:none}
-/* হোভারে সাদা হয়ে না যায় — নেভের সাদা-লেখার নিয়মের চেয়ে জোরালো ([data-cat] সহ) */
-.mainnav.mainnav .mainnav__drop a:hover,.mainnav.mainnav .mainnav__drop a.is-active,
-.mainnav.mainnav .mainnav__drop a[data-cat]:hover,.mainnav.mainnav .mainnav__drop a[data-cat].is-active{background:#dff0e5;color:var(--navbg)}
+.mainnav__in > a:focus-visible{outline-offset:-2px}
+.mainnav__in > a:hover,.mainnav__in > a.is-active{color:var(--navbg)}
+.mainnav__in > a.is-active::after{content:"";position:absolute;inset:auto 0 3px;height:2px;background:currentColor}
 /* পাশের ☰ মেনুতে দলের ভেতরের বিভাগ — একটু ভেতরে, ছোট */
 .menu__grid a.menu__sub{padding:8px 14px 8px 32px;font-size:.98rem;font-weight:600}
 
@@ -847,15 +820,7 @@ html[data-theme="dark"]{
 }
 body{background:var(--wash)}
 ::selection{background:var(--accent);color:var(--on-accent)}
-.press{border-top:0;background:var(--topbar)}
 .skel-head{border-top:0;background:var(--topbar)}
-.dateline{border-bottom-color:#e5e7eb}
-.nameplate__name{color:var(--ink)}
-.mainnav{background:var(--navbg);border-top:0;border-bottom:0}
-.mainnav::before{display:none}
-.mainnav.mainnav a,.mainnav.mainnav a[data-cat]{color:#fff;opacity:1}   /* বিভাগের নাম পুরো সাদা, কোনো আভা নেই */
-.mainnav.mainnav a:hover,.mainnav.mainnav a.is-active,.mainnav.mainnav a[data-cat]:hover,.mainnav.mainnav a[data-cat].is-active{color:var(--navink);opacity:1}
-.mainnav.mainnav a::after,.mainnav.mainnav a[data-cat]::after{background:var(--navink);height:3px}
 /* এলাকার খবরের ড্রপডাউনের তীরও থিমের রঙে (আগে স্থির সবুজ ছবি ছিল) */
 .locale__form select{background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
   background-position:calc(100% - 21px) 52%,calc(100% - 15px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
@@ -1332,9 +1297,6 @@ html[data-theme="dark"] [data-cat="exclusive"]{--c:var(--accent);--c-soft:var(--
 /* প্রচ্ছদের বিভাগ-অংশের ১, ২, ৩ সংখ্যাও সেই বিভাগের রঙে */
 .section[data-cat] .numbered .st::before{color:var(--c)}
 /* নেভবার: হোভার/চালু বিভাগের লেখা ও নিচের দাগ বিভাগের রঙে */
-.mainnav a[data-cat]::after{background:var(--c);height:3px}
-.mainnav a[data-cat]:hover,.mainnav a[data-cat].is-active{color:var(--c-ink)}
-.mainnav a[data-cat="investigation"]:hover,.mainnav a[data-cat="investigation"].is-active,.mainnav a[data-cat="exclusive"]:hover,.mainnav a[data-cat="exclusive"].is-active{color:var(--c)}
 /* মোবাইল মেনু: বাঁ পাশের দাগ ও হালকা রঙিন পটভূমি */
 .menu__grid a[data-cat]:hover,.menu__grid a[data-cat].is-active{
   color:var(--c-ink);border-left-color:var(--c);background:var(--c-soft)}
@@ -1401,24 +1363,11 @@ html[data-accent] [data-cat="exclusive"],html[data-accent] [data-cat="investigat
   body{font-size:15.5px}
   .wrap{padding:0 16px}
 
-  .press{padding-top:0}
-  .dateline{grid-template-columns:1fr auto;padding:8px 0;font-size:.74rem}
-  .dateline__right .iconbtn{display:none}
-  .nameplate{flex-direction:row;justify-content:space-between;padding:12px 0;gap:8px}
-  .nameplate__brand{gap:10px;flex:1;justify-content:flex-start}
+  .nameplate{padding-top:12px;padding-bottom:12px;gap:8px}
+  .nameplate__brand{gap:8px}
   .nameplate .mark{width:36px;height:36px;font-size:1.15rem}
-  .nameplate__name{font-size:clamp(1.05rem,5.4vw,1.4rem);line-height:1.2;text-align:left}
-  .nameplate__tools{display:none}   /* ফোনে ☰ ও সার্চ নীল বারে, নামের সারিতে নয় */
-  .mainnav__in{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-top:2px;padding-bottom:2px}
-  .mainnav__in::-webkit-scrollbar{display:none}
-  .mainnav a{flex:none;font-size:.95rem;padding:8px 12px}
-  .mainnav a:first-child{padding-left:0}
-  .mainnav a:first-child::after{left:0}
-  /* ফোনে নীল বারে বিভাগের লিংক নয় — ☰ (সব বিভাগ) আর সার্চ; লিংকগুলো ☰ মেনুতে */
-  .mainnav__in{display:none}
-  .mainnav__mobile{display:flex}
-  .mainnav__dd{flex:none}
-  .mainnav__drop{display:none}
+  .nameplate__tools{gap:0}
+  .dateline{font-size:.74rem}
   .mini__in{height:54px}
   .mini__name{font-size:1.05rem}
   .searchbar input{font-size:1.15rem}
@@ -1669,9 +1618,6 @@ input[type="search"]::placeholder{font-family:Arial,Helvetica,sans-serif}
   .langsw{height:28px;padding:2px}
   .langsw svg{display:none}   /* ফোনে জায়গা বাঁচাতে গ্লোব আইকন বাদ */
   .langsw__opt{min-width:30px;padding:0 7px;font-size:.74rem}
-  /* বোতামের জায়গা — ফোনে তারিখের ছোট ক্যালেন্ডার আইকন বাদ, তারিখ এক লাইনে */
-  .dateline__date > svg{display:none}
-  .dateline__today{white-space:nowrap}
 }
 /* ---------- ইংরেজি সাইট (html data-lang="en") ----------------------------------
    - HTML-এর data-l="bn" অংশ ইংরেজি সাইটে, data-l="en" অংশ বাংলা সাইটে লুকানো
@@ -1679,8 +1625,6 @@ input[type="search"]::placeholder{font-family:Arial,Helvetica,sans-serif}
 html:not([data-lang="en"]) [data-l="en"],html[data-lang="en"] [data-l="bn"]{display:none!important}
 html[data-lang="en"]{--head:"Noto Serif",Georgia,"Times New Roman",serif;--ui:"Noto Serif",Georgia,"Times New Roman",serif}
 html[data-lang="en"] .story__text{line-height:1.8}
-/* ইংরেজি শব্দ লম্বা — মেনু এক সারিতে রাখতে একটু ছোট লেখা ও কম ফাঁক */
-@media (min-width:761px){ html[data-lang="en"] .mainnav a{font-size:.94rem;padding-inline:7px} }
 html[data-lang="en"] .langsw__opt:first-of-type{font-family:"Tiro Bangla","Nirmala UI","Vrinda",serif}
 /* একটাই বোতাম "Bangla" / "English" (বাংলা আপাতত একটি পাতা) */
 /* বাইরের ফ্রেম নেই — শুধু একটি নীল বোতাম, কোণ ৩px */
