@@ -657,7 +657,7 @@ main.innerHTML = `
             <label class="pcheck"><span>Show Subheadline</span><input type="checkbox" id="fShowSub" checked></label>
           </div>
           <p class="field__hint pchecks__hint"><b>Is Lead?</b> pins this post to a top-news position on the homepage: 1 is the big top story,
-            2–5 are the four beside it, 6–9 the row below. <b>Breaking News</b> shows it in the running headline bar at the top of the homepage.
+            2–5 are the four beside it, 6–9 the row below. <b>Breaking News</b> adds it to the Breaking News list in the admin dashboard.
             <b>RSS</b> includes it in the site's news feed (<a href="rss.php" target="_blank" rel="noopener">rss.php</a>), which apps and other sites read.
             <b>Show Subheadline</b> shows the Sub Headline on the site; untick it to hide it.</p>
 
@@ -1810,7 +1810,7 @@ function renderManageList() {
   };
 
   const EMPTY = { trash: "Trash is empty.", draft: "No drafts.", lead: "No lead posts — tick “Is Lead?” on a post to pin it to the homepage.",
-    breaking: "No breaking news — tick “Breaking News” on a post to show it in the homepage ticker.",
+    breaking: "No breaking news. Tick “Breaking News” on a post to add it to this list.",
     readmore: "No post has its own Read More links yet — pick them in the “Read More” box on the post form." };
   pBody.innerHTML = shown.length ? shown.map(row).join("")
     : `<tr><td colspan="8" class="ptable__empty">${listQuery || listCat ? "No posts match." : EMPTY[listStatus] || (all.length ? "No posts match." : "No posts yet — click “Create Post” to write the first one.")}</td></tr>`;

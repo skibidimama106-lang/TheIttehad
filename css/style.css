@@ -3,7 +3,7 @@
 /* =====================================================================
    নিউজপোর্টাল "ইত্তেহাদ" — ব্রডশিট (ছাপা পত্রিকা) ডিজাইন
    কার্ড/ছায়া/গোল কোণ নেই — কাগজের রং, কালির রেখা, কলাম বিভাজক।
-   1. Tokens   2. Base   3. Masthead / Mini header / Menu   4. Flash
+   1. Tokens   2. Base   3. Masthead / Mini header / Menu
    5. Stories  6. Front page & sections   7. Category   8. Article
    9. Footer   10. Admin   11. Responsive
    ===================================================================== */
@@ -204,22 +204,6 @@ body.no-scroll{overflow:hidden}
   transition:background-color .2s,border-color .2s,color .2s;
 }
 .menu__grid a:hover,.menu__grid a.is-active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft)}
-
-/* ---------- 4. FLASH (ঘুরে আসা শিরোনাম) ------------------------------ */
-.flash{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.flash__label{display:flex;align-items:center;gap:8px}
-.flash__label i{width:9px;height:9px;background:var(--accent);border-radius:50%;animation:blink 1.2s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
-.flash__view{position:relative;height:1.7em;overflow:hidden;font-family:var(--head);font-weight:600;font-size:1.05rem}
-.flash__item{position:absolute;inset:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.flash__item.is-on{transform:none}
-.flash__item.is-out{transform:translateY(-110%)}
-.flash__item:hover{color:var(--accent)}
-.flash__ctrl{display:flex;align-items:center;gap:4px;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.flash__ctrl button{width:30px;height:30px;border:1px solid var(--hair);background:transparent;display:grid;place-items:center}
-.flash__ctrl button:hover{border-color:var(--ink)}
-.flash__ctrl svg{width:14px;height:14px}
-.flash__count{min-width:46px;text-align:center}
 
 /* ---------- 5. STORIES ----------------------------------------------- */
 .st{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -785,7 +769,7 @@ html[data-theme="dark"]{--danger:#f87171;--danger-ink:#1a0505}
 .empty,.locale,.prose__facts,.pass,.drop,.fgroup,.check,.preview,.rte,.sk,
 .st__img{border-radius:0}   /* খবরের ছবি চোখা কোণের */
 .locale::before,.pass::before{border-radius:calc(var(--r) - 4px)}
-.btn,.locale__form select,.flash__ctrl button,.story__tools button,
+.btn,.locale__form select,.story__tools button,
 .footer__social a,.totop,.preview__x,.editing-banner button,
 .mrow__actions button,.chips,.atabs,.mark,.unlock__stamp,.mainnav a.is-active,
 .field input,.field select,.field textarea,
@@ -823,11 +807,6 @@ body{background:var(--wash)}
   background-position:calc(100% - 21px) 52%,calc(100% - 15px) 52%;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
 .mini{background:var(--topbar);border-bottom:1px solid #e5e7eb}
 .progress{background:var(--navbg)}
-.flash{background:var(--wash-2);border-bottom:0;border-radius:var(--r);padding:12px 16px;margin-top:14px}
-.flash__label i{background:var(--accent)}
-/* ব্রেকিং নিউজ থাকলে — নামটি রঙিন ফিতায়, বাঁয়ে মোটা দাগ */
-.flash.is-breaking{border-left:4px solid var(--accent)}
-.flash.is-breaking .flash__label .label{padding:4px 10px 3px;background:var(--accent);color:var(--on-accent);letter-spacing:.06em}
 .btn--primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .btn--primary:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .sheethead{border-bottom-color:var(--accent)}
@@ -1366,10 +1345,6 @@ html[data-accent] [data-cat="exclusive"],html[data-accent] [data-cat="investigat
   .mini__in{height:54px}
   .searchbar input{font-size:1.15rem}
 
-  .flash{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
-  .flash__label{grid-column:1/-1}
-  .flash__view{font-size:.98rem}
-
   .front,.front--cat{grid-template-columns:1fr;margin-top:18px}
   .front > *{padding:0!important;border-left:0!important}
   .front__side{margin-top:26px;padding-top:20px!important;border-top:3px solid var(--rule)!important}
@@ -1642,6 +1617,6 @@ html .langsw.langsw--one:hover .langsw__opt{filter:brightness(1.12)}
 .bnpage__btn:hover{filter:brightness(1.1)}
 @media (max-width:760px){ .bnpage{padding:26px 18px} .bnpage h1{font-size:1.6rem} }
 @media print{
-  .dateline,.mainnav,.mini,.flash,.sharebar,.footer,.totop,.after,.story__tools,.searchbar,.readmore,.story__tags{display:none!important}
+  .dateline,.mainnav,.mini,.sharebar,.footer,.totop,.after,.story__tools,.searchbar,.readmore,.story__tags{display:none!important}
   body{background:#fff;color:#000}
 }

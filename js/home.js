@@ -59,51 +59,10 @@ const show = (id, on) => { const el = document.getElementById(id); if (el) el.hi
   form.addEventListener("submit", e => { e.preventDefault(); if (lfDivision.value) go(); });
 })();
 
-/* ---------- সর্বশেষ শিরোনাম — একটি করে ওপরে সরে আসে, আগে/পরে বোতামসহ ----
-   অ্যাডমিনে "Breaking News" দেওয়া খবর থাকলে শুধু সেগুলো (সর্বোচ্চ ১০টি),
-   নাম হয় "ব্রেকিং নিউজ"; না থাকলে সাম্প্রতিক ৫টি, নাম "সর্বশেষ"। */
-let flashTimer = null;
-function flash() {
-  clearInterval(flashTimer);
-  const view = document.getElementById("flashView");
-  const breaking = POSTS.filter(p => p.breaking).slice(0, 10);
-  const heads = breaking.length ? breaking : POSTS.slice(0, 5);
-  show("flashWrap", heads.length > 0);
-  if (!heads.length) return;
-  const wrap = document.getElementById("flashWrap");
-  wrap.classList.toggle("is-breaking", breaking.length > 0);
-  $(".flash__label .label", wrap).textContent = breaking.length ? T("ব্রেকিং নিউজ", "Breaking news") : T("সর্বশেষ", "Latest");
-  view.innerHTML = heads.map((p, i) =>
-    `<a class="flash__item${i === 0 ? " is-on" : ""}" href="${link(p)}"${NEWTAB}${i ? ' tabindex="-1"' : ""}>${esc(p.title)}</a>`).join("");   /* ওপরের "সর্বশেষ" বারে উপশিরোনাম নয়, শুধু শিরোনাম */
-  const items = Array.from(view.children);
-  const count = document.getElementById("flashCount");
-  let i = 0;
-  const go = dir => {
-    const prev = i;
-    i = (i + dir + items.length) % items.length;
-    items.forEach((el, k) => {
-      el.classList.toggle("is-on", k === i);
-      el.classList.toggle("is-out", k === prev && k !== i);
-      el.tabIndex = k === i ? 0 : -1;
-    });
-    count.textContent = `${bnNum(i + 1)} / ${bnNum(items.length)}`;
-  };
-  go(0);
-  document.getElementById("flashPrev").onclick = () => { go(-1); restart(); };
-  document.getElementById("flashNext").onclick = () => { go(1); restart(); };
-  const restart = () => {
-    clearInterval(flashTimer);
-    if (items.length > 1) flashTimer = setInterval(() => go(1), 5000);
-  };
-  restart();
-}
-
 /* ---------- পেজ আঁকা ---------------------------------------------------
    প্রথমে সংরক্ষিত কপি দিয়ে সঙ্গে সঙ্গে আঁকা হয়; পেছনে সার্ভার থেকে নতুন খবর
    এসে তালিকা বদলালে এটি আবার ডাকা হয় — তাই সবকিছু আবার চালানো নিরাপদ।   */
 function render() {
-  flash();
-
   if (!POSTS.length) {
     ["opinionSection", "deskSection"].forEach(id => show(id, false));
     document.getElementById("front").innerHTML = `<div style="grid-column:1/-1;padding:0">
